@@ -1,0 +1,691 @@
+{
+ "step": "plan",
+ "status": "ok",
+ "errors": [],
+ "deviations": [
+  "Starting group exceeds the 53 cm viewport: the four pieces form a ~150 cm wide, two-row arc (top row z=-100, lower row z=-80, all yawed toward the user); the lower row sits low where the user looks at the desk. Brief intends the user to drag pieces apart, so full single-view containment was traded for no-overlap at real sizes.",
+  "Album sleeves sit in a row 4 cm above/behind the record player (album rack) rather than at its side, to keep the right edge inside the arc.",
+  "Click vs drag: implemented in LoFiOfficeDraggable as release-displacement < 2 cm => restore pose + click; UIKit buttons on a piece take hits before the piece's manipulation collider.",
+  "plan-assets tier/theme/assets carried forward unchanged."
+ ],
+ "retries": 0,
+ "tier": "interactive",
+ "theme": {
+  "style": "soft stylized, clean, gently rounded forms",
+  "palette": "warm pastels - honey wood, cream, blush pink, lavender, sage green, butter yellow; light values only, nothing dark",
+  "mood": "cozy, calm, lo-fi relaxed"
+ },
+ "assets": [
+  {
+   "type": "mesh",
+   "name": "CatBed",
+   "description": "round plush pet bed, low wide oval with a thick puffy rolled rim and a soft sunken cushion center; blush pink rim with cream cushion and subtle stitched seams",
+   "animate": "no",
+   "rest": "upright",
+   "target_size_cm": {
+    "x": 40,
+    "y": 12,
+    "z": 34
+   },
+   "backend": "default"
+  },
+  {
+   "type": "mesh",
+   "name": "WindowFrame",
+   "description": "rectangular honey-wood window frame with a thin cross mullion-free opening, rounded edges and a shallow sill ledge along the bottom; light honey wood; front face seen head-on",
+   "animate": "no",
+   "rest": "wall_mounted",
+   "target_size_cm": {
+    "x": 64,
+    "y": 52,
+    "z": 5
+   },
+   "backend": "meshbuilder",
+   "notes": "code-built frame around a 60x45 cm image quad that swaps forest/beach/rain/curtains_window.png; sill holds the window button row and robin landing spot"
+  },
+  {
+   "type": "mesh",
+   "name": "RecordPlayer",
+   "provided": true,
+   "path": "Assets/record_player.glb",
+   "animate": "no",
+   "rest": "upright",
+   "target_size_cm": {
+    "x": 35,
+    "y": 12,
+    "z": 30
+   },
+   "description": "provided record player base; platter spins at runtime with lavender_record.png label"
+  },
+  {
+   "type": "mesh",
+   "name": "RecordArm",
+   "provided": true,
+   "path": "Assets/record_arm.glb",
+   "animate": "no",
+   "rest": "upright",
+   "target_size_cm": {
+    "x": 4,
+    "y": 4,
+    "z": 18
+   },
+   "description": "provided tonearm; swung by script onto the record when an album plays"
+  },
+  {
+   "type": "music",
+   "name": "BeachAlbum",
+   "provided": true,
+   "path": "Assets/beach_album_lofi.mp3",
+   "sleeve": "Assets/beach_sleeve.png",
+   "description": "provided album loop"
+  },
+  {
+   "type": "music",
+   "name": "FlowerAlbum",
+   "provided": true,
+   "path": "Assets/flower_album_lofi.mp3",
+   "sleeve": "Assets/flower_sleeve.png",
+   "description": "provided album loop"
+  },
+  {
+   "type": "music",
+   "name": "RainAlbum",
+   "provided": true,
+   "path": "Assets/rain_album_lofi.mp3",
+   "sleeve": "Assets/moon_sleeve.png",
+   "description": "provided album loop"
+  },
+  {
+   "type": "sfx",
+   "name": "ForestAmbience",
+   "provided": true,
+   "path": "Assets/forest_sfx.mp3",
+   "description": "provided forest ambience loop (spatial, from window)"
+  },
+  {
+   "type": "sfx",
+   "name": "BeachAmbience",
+   "provided": true,
+   "paths": [
+    "Assets/beach_sfx.mp3",
+    "Assets/beach_sfx_2.mp3"
+   ],
+   "description": "provided beach ambience layers"
+  },
+  {
+   "type": "sfx",
+   "name": "RainAmbience",
+   "provided": true,
+   "paths": [
+    "Assets/rain_1_sfx.mp3",
+    "Assets/rain_2_sfx.mp3"
+   ],
+   "description": "provided rain ambience layers"
+  },
+  {
+   "type": "sfx",
+   "name": "Thunder",
+   "provided": true,
+   "paths": [
+    "Assets/thunder_1_sfx.mp3",
+    "Assets/thunder_2_sfx.mp3",
+    "Assets/thunder_3_sfx.mp3"
+   ],
+   "description": "provided occasional thunder one-shots over rain"
+  },
+  {
+   "type": "sfx",
+   "name": "ButtonClick",
+   "description": "soft rounded wooden UI tick, warm and quiet, very short, no harsh high end"
+  },
+  {
+   "type": "sfx",
+   "name": "TaskTick",
+   "description": "gentle pencil-scratch swish with a tiny soft chime tail, under half a second, for striking a to-do task"
+  },
+  {
+   "type": "sfx",
+   "name": "NeedleDrop",
+   "description": "short soft vinyl needle drop: muffled thump then a brief warm crackle, about one second"
+  },
+  {
+   "type": "icon",
+   "name": "forest",
+   "description": "Forest window scene button"
+  },
+  {
+   "type": "icon",
+   "name": "beach_access",
+   "description": "Beach window scene button"
+  },
+  {
+   "type": "icon",
+   "name": "rainy",
+   "description": "Rain window scene button"
+  },
+  {
+   "type": "icon",
+   "name": "curtains_closed",
+   "description": "Close curtains button"
+  },
+  {
+   "type": "icon",
+   "name": "volume_up",
+   "description": "Ambience on/off toggle"
+  },
+  {
+   "type": "icon",
+   "name": "add",
+   "description": "Add task button"
+  },
+  {
+   "type": "icon",
+   "name": "auto_awesome",
+   "description": "Pulse glow toggle"
+  },
+  {
+   "type": "icon",
+   "name": "check_circle",
+   "description": "Ticked task marker"
+  },
+  {
+   "type": "ui",
+   "name": "LoFiOfficeUI",
+   "description": "World-space UIKit controls for the window, record player sleeves and to-do panel; light pastel surfaces with dark-free, light readable text",
+   "elements": [
+    {
+     "element": "button-row",
+     "name": "windowControls",
+     "description": "Row of four big capsule buttons on the window sill (Forest, Beach, Rain, Close) plus an ambience toggle; selected scene highlighted",
+     "labels": [
+      "Forest",
+      "Beach",
+      "Rain",
+      "Close",
+      "Ambience"
+     ],
+     "container": "frame",
+     "icons": [
+      "forest",
+      "beach_access",
+      "rainy",
+      "curtains_closed",
+      "volume_up"
+     ]
+    },
+    {
+     "element": "button-row",
+     "name": "albumSleeves",
+     "description": "Three large square image buttons beside the record player using beach_sleeve.png, flower_sleeve.png, moon_sleeve.png; the playing album highlighted",
+     "labels": [
+      "Beach",
+      "Flower",
+      "Moon"
+     ],
+     "container": "none"
+    },
+    {
+     "element": "panel",
+     "name": "todoPanel",
+     "description": "About 30x25 cm to-do list: title, vertical list of task rows (click toggles strike-through), Add task button, Pulse toggle; supports up to 6 rows",
+     "labels": [
+      "To-Do",
+      "Make supply list",
+      "Update bio",
+      "Return calls",
+      "A longer task name typed in here",
+      "Add task",
+      "Pulse"
+     ],
+     "container": "frame",
+     "icons": [
+      "add",
+      "auto_awesome",
+      "check_circle"
+     ]
+    }
+   ]
+  }
+ ],
+ "provided_assets": {
+  "window_textures": [
+   "Assets/forest_window.png",
+   "Assets/beach_window.png",
+   "Assets/rain_window.png",
+   "Assets/curtains_window.png"
+  ],
+  "record_label_texture": "Assets/lavender_record.png",
+  "sleeve_textures": [
+   "Assets/beach_sleeve.png",
+   "Assets/flower_sleeve.png",
+   "Assets/moon_sleeve.png"
+  ],
+  "sprite_sheets": [
+   {
+    "path": "Assets/cat-wake-sleep-4x2.png",
+    "cols": 4,
+    "rows": 2,
+    "display_size_cm": {
+     "x": 30,
+     "y": 22
+    },
+    "notes": "billboard quad seated in CatBed"
+   },
+   {
+    "path": "Assets/cat-swat-5x2.png",
+    "cols": 5,
+    "rows": 2,
+    "display_size_cm": {
+     "x": 30,
+     "y": 22
+    }
+   },
+   {
+    "path": "Assets/robin-5x2.png",
+    "cols": 5,
+    "rows": 2,
+    "display_size_cm": {
+     "x": 10,
+     "y": 10
+    },
+    "notes": "lands on WindowFrame sill during forest scene"
+   }
+  ],
+  "cat_toy_texture": {
+   "path": "Assets/cat_toy_wand.png",
+   "display_size_cm": {
+    "x": 35,
+    "y": 12
+   },
+   "notes": "draggable image quad, ~35 cm long"
+  }
+ },
+ "spatial_layout": [
+  {
+   "name": "WindowUnit",
+   "position_cm": {
+    "x": -34,
+    "y": 0,
+    "z": -100
+   },
+   "size_cm": {
+    "x": 64,
+    "y": 52,
+    "z": 5
+   },
+   "frame": "world",
+   "root": "WindowUnit",
+   "yaw_deg": 18,
+   "anchor": "center",
+   "carries": [
+    "WindowFrame mesh",
+    "WindowSceneImage quad 60x45 (forest/beach/rain/curtains_window.png, default forest)",
+    "AmbienceAudio spatial AudioComponent x2 layers + thunder",
+    "LoFiOfficeDraggable (Interactable+InteractableManipulation, box collider 64x52x6)"
+   ],
+   "note": "top-left of group; window opening 60x45, sill top at local y -22.5",
+   "relation": "far from TodoUnit vertically (no projected overlap)"
+  },
+  {
+   "name": "WindowControls",
+   "position_cm": {
+    "x": -34,
+    "y": -31,
+    "z": -99
+   },
+   "size_cm": {
+    "x": 56,
+    "y": 7,
+    "z": 1
+   },
+   "frame": "world",
+   "root": "WindowControls",
+   "parent": "WindowUnit",
+   "local_position_cm": {
+    "x": 0,
+    "y": -31,
+    "z": 1
+   },
+   "carries": [
+    "LoFiOfficeWindowControlsUI"
+   ],
+   "note": "5 capsule buttons ~10x6 (Forest, Beach, Rain, Close, Ambience) under the sill; spans y -34.5..-27.5; 1.5 cm below frame",
+   "relation": "near WindowUnit (attached)"
+  },
+  {
+   "name": "RobinPerch",
+   "position_cm": {
+    "x": -34,
+    "y": -22.5,
+    "z": -98.5
+   },
+   "size_cm": {
+    "x": 10,
+    "y": 10,
+    "z": 0.1
+   },
+   "frame": "world",
+   "parent": "WindowUnit",
+   "local_position_cm": {
+    "x": 8,
+    "y": -22.5,
+    "z": 1.5
+   },
+   "anchor": "bottom-center",
+   "carries": [
+    "Robin billboard quad (robin-5x2.png), hidden until visit",
+    "LoFiOfficeRobinController"
+   ],
+   "note": "on WindowUnit sill top face y=-22.5; footprint 10 < sill 64",
+   "relation": "on WindowUnit sill"
+  },
+  {
+   "name": "RecordPlayerUnit",
+   "position_cm": {
+    "x": 30,
+    "y": -18,
+    "z": -100
+   },
+   "size_cm": {
+    "x": 35,
+    "y": 12,
+    "z": 30
+   },
+   "frame": "world",
+   "root": "RecordPlayerUnit",
+   "yaw_deg": -18,
+   "anchor": "bottom (grounded min-Y=0)",
+   "top_face_y": -6,
+   "carries": [
+    "record_player.glb scaled to x=35",
+    "Platter/label disc 26 cm lavender_record.png at top face y=-6, spins about local Y",
+    "record_arm.glb pivot at local (+13,6,-10), rest yaw 0 deg, play yaw ~25 deg",
+    "MusicAudio AudioComponent",
+    "LoFiOfficeDraggable (box collider 35x12x30)",
+    "LoFiOfficeRecordPlayerController"
+   ],
+   "note": "top-right of group; TODO: verify with aabb_cm",
+   "relation": "far from WindowUnit (x gap 14.5 cm)"
+  },
+  {
+   "name": "AlbumSleeves",
+   "position_cm": {
+    "x": 30,
+    "y": 4,
+    "z": -104
+   },
+   "size_cm": {
+    "x": 40,
+    "y": 12,
+    "z": 1
+   },
+   "frame": "world",
+   "root": "AlbumSleeves",
+   "parent": "RecordPlayerUnit",
+   "local_position_cm": {
+    "x": 0,
+    "y": 22,
+    "z": -4
+   },
+   "carries": [
+    "LoFiOfficeAlbumSleevesUI"
+   ],
+   "note": "3 square sleeve buttons 12x12, 2 cm gaps (beach/flower/moon sleeves); spans y -2..10, 4 cm above player top face; moves with player",
+   "relation": "near RecordPlayerUnit (attached)"
+  },
+  {
+   "name": "TodoUnit",
+   "position_cm": {
+    "x": -28,
+    "y": -45,
+    "z": -80
+   },
+   "size_cm": {
+    "x": 38,
+    "y": 33,
+    "z": 2
+   },
+   "frame": "world",
+   "root": "TodoUnit",
+   "yaw_deg": 20,
+   "anchor": "center",
+   "carries": [
+    "LoFiOfficeTodoPanelUI (30x25 inner + frame margins)",
+    "LoFiOfficeDraggable (drag handle = panel frame/title bar)",
+    "LoFiOfficeTaskInput"
+   ],
+   "note": "lower-left, 20 cm nearer than top row; full frame extent x -47..-9, y -61.5..-28.5; projected top (19.6 deg down) sits below window controls (19.0 deg)",
+   "relation": "far from CatBedUnit (x gap 13 cm)"
+  },
+  {
+   "name": "CatBedUnit",
+   "position_cm": {
+    "x": 24,
+    "y": -55,
+    "z": -78
+   },
+   "size_cm": {
+    "x": 40,
+    "y": 12,
+    "z": 34
+   },
+   "frame": "world",
+   "root": "CatBedUnit",
+   "yaw_deg": -20,
+   "anchor": "bottom (grounded min-Y=0)",
+   "top_face_y": -43,
+   "carries": [
+    "CatBed mesh",
+    "LoFiOfficeDraggable (box collider 40x14x34)",
+    "LoFiOfficeCatController"
+   ],
+   "note": "lower-right; TODO: verify with aabb_cm",
+   "relation": "far from TodoUnit"
+  },
+  {
+   "name": "CatSprite",
+   "position_cm": {
+    "x": 24,
+    "y": -48,
+    "z": -76
+   },
+   "size_cm": {
+    "x": 30,
+    "y": 22,
+    "z": 0.1
+   },
+   "frame": "world",
+   "parent": "CatBedUnit",
+   "local_position_cm": {
+    "x": 0,
+    "y": 7,
+    "z": 2
+   },
+   "anchor": "bottom-center",
+   "carries": [
+    "Cat flipbook quad: cat-wake-sleep-4x2.png / cat-swat-5x2.png material swap, faces user (billboard Y)"
+   ],
+   "note": "sunk 5 cm into cushion (bed top face y=-43); width 30 < bed 40; spans y -48..-26, projected top below record player base",
+   "relation": "on CatBedUnit"
+  },
+  {
+   "name": "CatWand",
+   "position_cm": {
+    "x": 58,
+    "y": -38,
+    "z": -76
+   },
+   "size_cm": {
+    "x": 35,
+    "y": 12,
+    "z": 1
+   },
+   "frame": "world",
+   "root": "CatWand",
+   "roll_deg": 70,
+   "anchor": "center",
+   "carries": [
+    "cat_toy_wand.png quad 35x12, tilted ~70 deg leaning beside bed",
+    "LoFiOfficeDraggable (box collider 12x35x4 after roll)"
+   ],
+   "note": "rotated extent ~22x35: x 47..69, 3 cm right of bed; tip transform child at the toy end used for the 40 cm swat distance",
+   "relation": "near CatBedUnit (beside, swat radius 40 cm)"
+  }
+ ],
+ "script_plan": {
+  "files": [
+   "Assets/Scripts/LoFiOfficeMain.ts",
+   "Assets/Scripts/LoFiOfficeState.ts",
+   "Assets/Scripts/LoFiOfficeSceneContracts.ts",
+   "Assets/Scripts/LoFiOfficeDraggable.ts",
+   "Assets/Scripts/LoFiOfficeWindowController.ts",
+   "Assets/Scripts/LoFiOfficeAmbienceController.ts",
+   "Assets/Scripts/LoFiOfficeRobinController.ts",
+   "Assets/Scripts/LoFiOfficeRecordPlayerController.ts",
+   "Assets/Scripts/LoFiOfficeCatController.ts",
+   "Assets/Scripts/LoFiOfficeFlipbook.ts",
+   "Assets/Scripts/LoFiOfficeTaskInput.ts",
+   "Assets/Scripts/LoFiOfficeAudioController.ts",
+   "Assets/Scripts/LoFiOfficeWindowControlsUI.ts",
+   "Assets/Scripts/LoFiOfficeAlbumSleevesUI.ts",
+   "Assets/Scripts/LoFiOfficeTodoPanelUI.ts"
+  ],
+  "main_root": "LoFiOfficeRoot (scene root, identity transform; unit roots are scene-root siblings so local == world)",
+  "ownership": {
+   "LoFiOfficeMain.ts": "Orchestrator on LoFiOfficeRoot: validates refs, wires UI events -> State -> controllers -> UI setters; exposes LEAF test API (see test_api).",
+   "LoFiOfficeState.ts": "Plain TS single source of truth: scene, lastOpenScene, ambienceOn, playingAlbum, tasks[{text,done}], pulseOn; change callbacks. No scene access.",
+   "LoFiOfficeSceneContracts.ts": "Stable names: scene ids (forest|beach|rain|curtains), album ids (beach|flower|moon), asset paths for textures/audio/sprites, root names, seed tasks.",
+   "LoFiOfficeDraggable.ts": "@component per unit root: Interactable + InteractableManipulation (translate+yaw, no scale), world-anchored on release; emits onDragStart/onDragEnd/onClick; if release displacement < clickThresholdCm restores pose and emits onClick; isDragging().",
+   "LoFiOfficeWindowController.ts": "@component on WindowUnit: swaps WindowSceneImage texture per scene; owns robin enable gate (forest only).",
+   "LoFiOfficeAmbienceController.ts": "@component on WindowUnit: two spatial AudioComponents (layer A/B) looping scene clips (forest 1 layer; beach/rain 2 layers), random thunder one-shots over rain; curtains keeps last open scene's audio; stop only via setEnabled(false).",
+   "LoFiOfficeRobinController.ts": "@component on RobinPerch: random 60-180 s timer while forest shown; fly-in, 5x2 flipbook on sill, fly-off; triggerVisit() debug hook; isVisiting().",
+   "LoFiOfficeRecordPlayerController.ts": "@component on RecordPlayerUnit: playAlbum(id) swings arm (tween to play yaw), spins platter, plays looping album clip on MusicAudio, NeedleDrop SFX; getPlayingAlbum(), isSpinning().",
+   "LoFiOfficeCatController.ts": "@component on CatBedUnit: sleep/awake/swat state machine; wake on any Draggable onDragStart; swat while wand dragging and wand tip within swatRadiusCm of cat; sleep after idleSleepSec; getCatState(), isSwatting().",
+   "LoFiOfficeFlipbook.ts": "Plain TS helper: drives a cloned material's UV tiling/offset over a cols x rows sheet at fps with frame ranges, loop/once.",
+   "LoFiOfficeTaskInput.ts": "Plain TS: opens TextInputSystem keyboard (text type) and returns committed text via callback; reports failure so Main keeps seeded tasks.",
+   "LoFiOfficeAudioController.ts": "Plain TS/@component on LoFiOfficeRoot: non-spatial UI SFX (ButtonClick, TaskTick) from Assets/GeneratedSFX/.",
+   "LoFiOfficeWindowControlsUI.ts": "UIKit button row on WindowControls root: scene buttons + ambience toggle; passive view.",
+   "LoFiOfficeAlbumSleevesUI.ts": "UIKit image buttons on AlbumSleeves root using sleeve textures; highlights playing album; passive view.",
+   "LoFiOfficeTodoPanelUI.ts": "UIKit frame on TodoUnit: title, up to 6 task rows with strike-through, Add task button, Pulse toggle; owns pulse glow animation as ephemeral view state."
+  },
+  "test_api": {
+   "class": "LoFiOfficeMain (on LoFiOfficeRoot)",
+   "methods": [
+    "setScene(scene: string): void",
+    "getScene(): string",
+    "getAmbienceScene(): string",
+    "toggleAmbience(): void",
+    "setAmbience(on: boolean): void",
+    "isAmbiencePlaying(): boolean",
+    "playAlbum(albumId: string): void",
+    "getPlayingAlbum(): string | null",
+    "isRecordSpinning(): boolean",
+    "toggleTask(index: number): void",
+    "isTaskDone(index: number): boolean",
+    "getTaskCount(): number",
+    "addTask(text: string): void",
+    "setPulse(on: boolean): void",
+    "getCatState(): string",
+    "isCatAwake(): boolean",
+    "isCatSwatting(): boolean",
+    "debugSetWandHeld(held: boolean): void",
+    "debugTriggerRobinVisit(): void",
+    "isRobinVisiting(): boolean"
+   ],
+   "done_criteria_map": {
+    "1": "setScene/getScene + window texture name",
+    "2": "toggleAmbience/isAmbiencePlaying after setScene('curtains')",
+    "3": "drag CatWand near cat (or debugSetWandHeld) -> isCatSwatting()",
+    "4": "toggleTask(0) -> isTaskDone(0) + row strike-through",
+    "5": "playAlbum / sleeve click -> getPlayingAlbum, isRecordSpinning"
+   }
+  },
+  "exposure_plan": {
+   "LoFiOfficeDraggable": [
+    "clickThresholdCm=2",
+    "allowRotation=true"
+   ],
+   "LoFiOfficeAmbienceController": [
+    "ambienceVolume=0.7",
+    "thunderMinSec=20",
+    "thunderMaxSec=60",
+    "defaultOn=true"
+   ],
+   "LoFiOfficeRobinController": [
+    "visitMinSec=60",
+    "visitMaxSec=180",
+    "flipbookFps=10"
+   ],
+   "LoFiOfficeRecordPlayerController": [
+    "musicVolume=0.6",
+    "platterRpm=33",
+    "armPlayYawDeg=25",
+    "armSwingSec=0.8"
+   ],
+   "LoFiOfficeCatController": [
+    "swatRadiusCm=40",
+    "idleSleepSec=10",
+    "flipbookFps=8"
+   ],
+   "LoFiOfficeTodoPanelUI": [
+    "pulseColor vec4 (soft butter yellow)",
+    "pulsePeriodSec=2.5",
+    "strikeColor vec4"
+   ],
+   "LoFiOfficeMain": [
+    "seedTasks string list = Make supply list | Update bio | Return calls",
+    "startScene=forest"
+   ]
+  },
+  "notes": [
+   "Requires InteractionKit (dependency of the installed UIKit.lspkg) - init step verifies.",
+   "WindowFrame meshbuilder script is authored by the mesh step; scripts reference its output, not a duplicate.",
+   "UI modules parent to their unit roots, which are scene-root children; UI module poses are LOCAL to the unit root (see local_position_cm).",
+   "All text light/readable on light pastel surfaces; no black/dark fills (additive display)."
+  ]
+ },
+ "ui_api": [
+  {
+   "path": "Assets/Scripts/LoFiOfficeWindowControlsUI.ts",
+   "class_name": "LoFiOfficeWindowControlsUI",
+   "root": "WindowControls",
+   "public_methods": [
+    "setSelectedScene(scene: string): void",
+    "setAmbienceOn(on: boolean): void"
+   ],
+   "events": [
+    "onSceneSelected: PublicApi<string>  // 'forest'|'beach'|'rain'|'curtains'",
+    "onAmbienceToggled: PublicApi<boolean>"
+   ]
+  },
+  {
+   "path": "Assets/Scripts/LoFiOfficeAlbumSleevesUI.ts",
+   "class_name": "LoFiOfficeAlbumSleevesUI",
+   "root": "AlbumSleeves",
+   "public_methods": [
+    "setPlayingAlbum(albumId: string | null): void"
+   ],
+   "events": [
+    "onAlbumSelected: PublicApi<string>  // 'beach'|'flower'|'moon'"
+   ]
+  },
+  {
+   "path": "Assets/Scripts/LoFiOfficeTodoPanelUI.ts",
+   "class_name": "LoFiOfficeTodoPanelUI",
+   "root": "TodoUnit",
+   "public_methods": [
+    "setTasks(tasks: {text: string, done: boolean}[]): void",
+    "setTaskDone(index: number, done: boolean): void",
+    "setPulseOn(on: boolean): void",
+    "setAddTaskEnabled(enabled: boolean): void",
+    "isTaskStruck(index: number): boolean"
+   ],
+   "events": [
+    "onTaskToggled: PublicApi<number>",
+    "onAddTaskRequested: PublicApi<void>",
+    "onPulseToggled: PublicApi<boolean>"
+   ]
+  }
+ ],
+ "music_included": true
+}

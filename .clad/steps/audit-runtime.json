@@ -1,0 +1,59 @@
+{
+  "step": "audit-runtime",
+  "status": "partial",
+  "errors": [
+    "QueryRuntimeSceneTool and CaptureRuntimeViewTool failed every attempt (about 10 tries, 15-90 s timeouts) on Headless Preview and a read-only Preview 1 query: 'AiPreviewAgent handler ... didn't respond after the preview reset'. The lens takes about 20-40 s to reach IK init after each reset, and each attempt seemed to trigger another reset. The runtime structure and scale chains were read with scene-graphql scope:runtime instead. No runtime bounds or capture were taken, so rendered sizes below are worked out as native_aabb x scale chain and were not measured."
+  ],
+  "deviations": [
+    "Did not repeat the audit-static issues (requireAsset non-literal paths, TodoPanelUI file size, CatController knob cap). Nothing found here contradicts them.",
+    "ThemeManager: exactly one, the first root (edit scope). _theme value not read because the runtime tools were down; bootstrap-ui owns it.",
+    "The 'AiPreviewAgent Handler' root is saved in Assets/Scene.scene (1 hit). It is the MCP tooling helper, not build debris, so it is not counted as a ZZProbe issue.",
+    "RecordPlayerUnit runtime yaw is -18 deg while the edit scene has 0, which matches plan yaw_deg -18 (applied by a script). Not a defect.",
+    "Coplanar-panel check: bootstrap-scripts overlaps[] is empty. Accepted, not re-derived."
+  ],
+  "retries": 3,
+  "issues": [
+    {
+      "category": "material-texture-disabled",
+      "severity": "hard",
+      "file": "Assets/Materials/LoFiOfficeImage.mat",
+      "detail": "Confirms observation (a). LoFiOfficeImage.mat (Unlit preset, graph Assets/Materials/unlit.graphShader) has no ENABLE_BASE_TEX in its pass Defines (only NODE_13/27/49/69_DROPLIST_ITEM). The base-texture sample is therefore compiled out. ImageQuad (LoFiOfficeFlipbook.ts) clones this material and sets mainPass.baseTex at runtime, but that has no effect, so every runtime quad renders baseColor (1,1,1,1): plain white. This covers WindowSceneImage (present at runtime), the cat sprite, the wand, the robin and the record label. Fix: turn on Base Texture (ENABLE_BASE_TEX) on the material. Runtime code cannot add a define.",
+      "responsible_step": "bootstrap-ui"
+    },
+    {
+      "category": "mesh-size-mismatch",
+      "severity": "hard",
+      "file": "Assets/record_player.glb",
+      "detail": "Observation (b), refined. Runtime scale chain RecordPlayerUnit 1 > RecordPlayer 1 > RecordPlayerMesh 36.703 is clean: one import node, wrappers at 1. The size problem is in the GLB. Native 95.4x17.2x21.6 cm x 0.367 = 35.0 x 6.3 x 7.9 cm against the plan's 35x12x30, so depth is 3.8x short and height 1.9x short. The GLB is either mis-oriented or includes extra wide geometry (mesh.json already flagged it as unstamped). The plan's 26 cm platter and label at top face y=-6 cannot sit on a 7.9 cm-deep body. Needs an orient/normalize pass so the body reads about 35x12x30.",
+      "responsible_step": "mesh"
+    },
+    {
+      "category": "mesh-size-mismatch",
+      "severity": "hard",
+      "file": "Assets/record_arm.glb",
+      "detail": "Observation (b). Runtime chain RecordArm 1 > RecordArmScale 0.18934 (script wrapper, LoFiOfficeRecordPlayerController.ts:107-110, armMeshScale 18.934) > RecordArmMesh 100. Effective factor 18.93 x native 95.1x42.9x91.5 cm = 18.0 x 8.1 x 17.3 cm, against a target slim arm of 4x4x18. The script scaled by the longest axis, so the length is right. The native bounds are nearly square in X/Z, which suggests extra or mis-oriented geometry. The result is a 18x17 cm footprint, more than twice the 7.9 cm depth of the rendered player body. The fix belongs in the GLB normalization, not the wrapper factor. Re-derive armMeshScale (scripts) afterwards.",
+      "responsible_step": "mesh"
+    },
+    {
+      "category": "viewport-escape",
+      "severity": "soft",
+      "detail": "Observation (c). TodoUnit sits at (-28,-45,-80) and CatBedUnit at (24,-55,-78) in both edit and runtime, about 29 deg and 35 deg below eye level from the origin. That is outside the Specs display's vertical half-FOV, so neither is visible at launch without looking down. Bootstrap-scripts recorded this as the plan's intended desk-level layout. Route to plan to confirm or raise them (for example to about y -30), or add a look-down cue.",
+      "responsible_step": "plan"
+    },
+    {
+      "category": "runtime-warning",
+      "severity": "soft",
+      "file": "Assets/Scripts/LoFiOfficeAmbienceController.ts",
+      "detail": "Every reset logs line 233 twice: '[LoFiOfficeAmbienceController] WARN stop failed: Exception in HostFunction: [AudioComponent] Audio player is not enabled'. stop() is called on an AudioComponent that is not playing or enabled. The script catches it and nothing crashes, but the call should be guarded with isPlaying().",
+      "responsible_step": "scripts"
+    }
+  ],
+  "scene_saved": true,
+  "debris_found": [],
+  "runtime_log_status": "clean",
+  "unverified": [
+    "No runtime bounds or perspective capture was possible, so mesh sizes are derived from the scale chain. The CatBed chain is clean (CatBed 1 > CatBedMesh 100, normalized aabb 40x12x34 cm), so its size is accepted from the chain.",
+    "On-interaction content (robin visit, cat swat or wand play, task marks) was not measured. The orchestrator's play-through owns it.",
+    "Log 'Rendering failed 5 times' / 'exception while processing lens' at 17:54:49, before the 17:56 save. No recurrence in any later window (17:57-18:15), and every UI module logs 'built'. Render health was not confirmed by a capture."
+  ]
+}

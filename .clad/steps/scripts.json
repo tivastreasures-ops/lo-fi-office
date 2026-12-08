@@ -1,0 +1,116 @@
+{
+  "step": "scripts",
+  "status": "partial",
+  "errors": [],
+  "deviations": [
+    "ui.json was absent at both reconcile checks. Every UI signature Main calls was instead diffed against the on-disk LoFiOfficeWindowControlsUI.ts / LoFiOfficeAlbumSleevesUI.ts / LoFiOfficeTodoPanelUI.ts sources (all match plan.ui_api exactly), and the full project recompiles clean. Re-run in fix mode only if ui changes a signature.",
+    "verify-scripts orphan-icon errors (add_circle.png, brightness_5.png) are in ui-owned code: LoFiOfficeTodoPanelUI.ts loads icons via a loadIcon(input, path) helper, so the verify tool sees no requireAsset literal for them, and brightness_5 is not referenced at all. If loadIcon passes a non-literal to requireAsset, it will fail at runtime. Reported to ui; not edited (file ownership).",
+    "warn file-size: LoFiOfficeTodoPanelUI.ts is 440 lines (ui-owned).",
+    "Coordinator correction applied: renamed LoFiOfficeAmbienceController's private 'enabled' to 'ambienceEnabled' (fixes TS2415).",
+    "Record player resized to the real placed geometry (skeleton.json): the glb is about 35 x 6.3 x 7.9 cm, top near unit-local y 6.3. The label disc is now 7 cm at local (0, 6.6, 0) instead of 26 cm at y 12.3, and the collider is 35x8x12 centered at (0,4,0). The 7.9 cm depth suggests the provided record_player.glb may be mis-oriented, so visually verify the label position.",
+    "record_arm.glb: the skeleton left the 'RecordArm' wrapper empty. RecordPlayerController fills an empty wired pivot at runtime: RecordArmScale wrapper (scale 0.18934) plus record_arm.glb, giving about 18 cm. Bootstrap must NOT instantiate the arm separately.",
+    "WindowFrame real depth is 9 cm (sill protrudes to z +6.5), so the window drag collider is 64x52x9 centered at local z +2.",
+    "Robin gating (forest only) lives in Main.applyScene, not WindowController (one fewer cross-component @input).",
+    "Visual quads (window image, robin, cat sprite, cat wand, record label) are created at runtime by their controllers from a shared image Material @input. The skeleton's empty 'CatSprite' root is unused (CatController builds CatSpritePivot itself); it is harmless and may be deleted.",
+    "Added LoFiOfficeFlipbook exports ImageQuad (MeshBuilder quad) + Flipbook (UV-rewrite frames), so no material texture-transform is needed. Sprite frame semantics are assumed: robin row0 = fly / row1 = perch; cat wake-sheet 0-1 = sleep, 0->7 = wake. Verify visually.",
+    "Ambience uses spatial AudioComponents, which need an AudioListenerComponent on the Camera (see wiring_manifest.audio_listener).",
+    "Add task: if the AR keyboard is unavailable, errors, or times out (20 s), Main adds 'New task N' so the button stays useful in preview. Cancelling adds nothing. Max 6 tasks; Add is disabled at the cap."
+  ],
+  "retries": 1,
+  "lifecycle_gate": "passed",
+  "recompile_status": "ok",
+  "aabb_applied": true,
+  "animation_gated": ["CatBed (animation_available false; no animation calls authored)"],
+  "fanout": {
+    "files_total": 12,
+    "files_delegated": 8,
+    "spawn_messages": 1,
+    "inline_files": [
+      "Assets/Scripts/LoFiOfficeSceneContracts.ts",
+      "Assets/Scripts/LoFiOfficeState.ts",
+      "Assets/Scripts/LoFiOfficeFlipbook.ts",
+      "Assets/Scripts/LoFiOfficeMain.ts"
+    ]
+  },
+  "scripts": [
+    {"path": "Assets/Scripts/LoFiOfficeMain.ts", "role": "entry (component on LoFiOfficeRoot) + LEAF test API", "inputs": [
+      {"name": "debugColliders", "type": "boolean"}, {"name": "debugLogs", "type": "boolean"},
+      {"name": "windowControlsUI", "type": "LoFiOfficeWindowControlsUI"}, {"name": "albumSleevesUI", "type": "LoFiOfficeAlbumSleevesUI"}, {"name": "todoPanelUI", "type": "LoFiOfficeTodoPanelUI"},
+      {"name": "windowController", "type": "LoFiOfficeWindowController"}, {"name": "ambienceController", "type": "LoFiOfficeAmbienceController"}, {"name": "robinController", "type": "LoFiOfficeRobinController"}, {"name": "recordPlayerController", "type": "LoFiOfficeRecordPlayerController"}, {"name": "catController", "type": "LoFiOfficeCatController"},
+      {"name": "windowDraggable", "type": "LoFiOfficeDraggable"}, {"name": "recordPlayerDraggable", "type": "LoFiOfficeDraggable"}, {"name": "todoDraggable", "type": "LoFiOfficeDraggable"}, {"name": "catBedDraggable", "type": "LoFiOfficeDraggable"}, {"name": "wandDraggable", "type": "LoFiOfficeDraggable"},
+      {"name": "seedTasks", "type": "string[]"}, {"name": "startScene", "type": "string"}, {"name": "sfxVolume", "type": "number"}]},
+    {"path": "Assets/Scripts/LoFiOfficeState.ts", "role": "plain TS state + change events", "inputs": []},
+    {"path": "Assets/Scripts/LoFiOfficeSceneContracts.ts", "role": "ids, seed tasks, fixed asset manifest (requireAsset)", "inputs": []},
+    {"path": "Assets/Scripts/LoFiOfficeFlipbook.ts", "role": "plain TS ImageQuad + sprite-sheet Flipbook", "inputs": []},
+    {"path": "Assets/Scripts/LoFiOfficeTaskInput.ts", "role": "plain TS AR keyboard wrapper with failure reporting", "inputs": []},
+    {"path": "Assets/Scripts/LoFiOfficeAudioController.ts", "role": "plain TS UI SFX (constructed by Main)", "inputs": []},
+    {"path": "Assets/Scripts/LoFiOfficeDraggable.ts", "role": "component per movable unit root: IK grab/drag + click", "inputs": [
+      {"name": "clickThresholdCm", "type": "number"}, {"name": "allowRotation", "type": "boolean"}, {"name": "colliderSizeCm", "type": "vec3"}, {"name": "colliderCenterCm", "type": "vec3"}]},
+    {"path": "Assets/Scripts/LoFiOfficeWindowController.ts", "role": "component on WindowUnit: window scene image quad", "inputs": [
+      {"name": "imageMaterial", "type": "Material"}, {"name": "imageWidthCm", "type": "number"}, {"name": "imageHeightCm", "type": "number"}, {"name": "imageLocalZCm", "type": "number"}]},
+    {"path": "Assets/Scripts/LoFiOfficeAmbienceController.ts", "role": "component on WindowUnit: spatial ambience layers + thunder", "inputs": [
+      {"name": "ambienceVolume", "type": "number"}, {"name": "thunderMinSec", "type": "number"}, {"name": "thunderMaxSec", "type": "number"}, {"name": "defaultOn", "type": "boolean"}]},
+    {"path": "Assets/Scripts/LoFiOfficeRobinController.ts", "role": "component on RobinPerch: robin visits", "inputs": [
+      {"name": "imageMaterial", "type": "Material"}, {"name": "visitMinSec", "type": "number"}, {"name": "visitMaxSec", "type": "number"}, {"name": "flipbookFps", "type": "number"}, {"name": "robinSizeCm", "type": "number"}, {"name": "perchSec", "type": "number"}]},
+    {"path": "Assets/Scripts/LoFiOfficeRecordPlayerController.ts", "role": "component on RecordPlayerUnit: arm, platter label, album music, needle SFX", "inputs": [
+      {"name": "imageMaterial", "type": "Material"}, {"name": "armPivot", "type": "SceneObject"}, {"name": "musicVolume", "type": "number"}, {"name": "platterRpm", "type": "number"}, {"name": "armPlayYawDeg", "type": "number"}, {"name": "armSwingSec", "type": "number"}, {"name": "labelDiameterCm", "type": "number"}, {"name": "labelCenterCm", "type": "vec3"}, {"name": "armPivotLocalCm", "type": "vec3"}, {"name": "armMeshScale", "type": "number"}]},
+    {"path": "Assets/Scripts/LoFiOfficeCatController.ts", "role": "component on CatBedUnit: cat sprite state machine + wand visual/tip", "inputs": [
+      {"name": "imageMaterial", "type": "Material"}, {"name": "wandRoot", "type": "SceneObject"}, {"name": "swatRadiusCm", "type": "number"}, {"name": "idleSleepSec", "type": "number"}, {"name": "flipbookFps", "type": "number"}, {"name": "spriteWidthCm", "type": "number"}, {"name": "spriteHeightCm", "type": "number"}, {"name": "spriteLocalPosCm", "type": "vec3"}, {"name": "wandWidthCm", "type": "number"}, {"name": "wandHeightCm", "type": "number"}, {"name": "wandTipLocalCm", "type": "vec3"}]}
+  ],
+  "wiring_manifest": {
+    "materials_to_create": [
+      {"path": "Assets/Materials/LoFiOfficeImage.mat", "preset": "Unlit", "blend_mode": "PremultipliedAlphaAuto (or Normal with alpha)", "two_sided": true, "depth_write": false, "base_color": [1, 1, 1, 1], "note": "Base for every runtime image quad (cloned per quad; baseTex set in code)."}
+    ],
+    "attach": [
+      {"root": "LoFiOfficeRoot", "script": "LoFiOfficeMain", "order": "last (after UI and controllers in hierarchy is fine; Main defers everything to OnStart)"},
+      {"root": "WindowUnit", "script": "LoFiOfficeWindowController"},
+      {"root": "WindowUnit", "script": "LoFiOfficeAmbienceController"},
+      {"root": "WindowUnit", "script": "LoFiOfficeDraggable"},
+      {"root": "RobinPerch", "script": "LoFiOfficeRobinController"},
+      {"root": "RecordPlayerUnit", "script": "LoFiOfficeRecordPlayerController"},
+      {"root": "RecordPlayerUnit", "script": "LoFiOfficeDraggable"},
+      {"root": "TodoUnit", "script": "LoFiOfficeDraggable"},
+      {"root": "CatBedUnit", "script": "LoFiOfficeCatController"},
+      {"root": "CatBedUnit", "script": "LoFiOfficeDraggable"},
+      {"root": "CatWand", "script": "LoFiOfficeDraggable"}
+    ],
+    "audio_components": [],
+    "audio_components_note": "All AudioComponents (ambience A/B/thunder, music, needle, UI click/tick) are created at runtime by their scripts; bootstrap creates none.",
+    "audio_listener": {"target": "Camera Object", "component": "Component.AudioListenerComponent", "note": "Add if missing; required for the spatial ambience."},
+    "wires": [
+      {"target": "LoFiOfficeRoot/LoFiOfficeMain.windowControlsUI", "source": "WindowControls:LoFiOfficeWindowControlsUI"},
+      {"target": "LoFiOfficeRoot/LoFiOfficeMain.albumSleevesUI", "source": "AlbumSleeves:LoFiOfficeAlbumSleevesUI"},
+      {"target": "LoFiOfficeRoot/LoFiOfficeMain.todoPanelUI", "source": "TodoUnit:LoFiOfficeTodoPanelUI"},
+      {"target": "LoFiOfficeRoot/LoFiOfficeMain.windowController", "source": "WindowUnit:LoFiOfficeWindowController"},
+      {"target": "LoFiOfficeRoot/LoFiOfficeMain.ambienceController", "source": "WindowUnit:LoFiOfficeAmbienceController"},
+      {"target": "LoFiOfficeRoot/LoFiOfficeMain.robinController", "source": "RobinPerch:LoFiOfficeRobinController"},
+      {"target": "LoFiOfficeRoot/LoFiOfficeMain.recordPlayerController", "source": "RecordPlayerUnit:LoFiOfficeRecordPlayerController"},
+      {"target": "LoFiOfficeRoot/LoFiOfficeMain.catController", "source": "CatBedUnit:LoFiOfficeCatController"},
+      {"target": "LoFiOfficeRoot/LoFiOfficeMain.windowDraggable", "source": "WindowUnit:LoFiOfficeDraggable"},
+      {"target": "LoFiOfficeRoot/LoFiOfficeMain.recordPlayerDraggable", "source": "RecordPlayerUnit:LoFiOfficeDraggable"},
+      {"target": "LoFiOfficeRoot/LoFiOfficeMain.todoDraggable", "source": "TodoUnit:LoFiOfficeDraggable"},
+      {"target": "LoFiOfficeRoot/LoFiOfficeMain.catBedDraggable", "source": "CatBedUnit:LoFiOfficeDraggable"},
+      {"target": "LoFiOfficeRoot/LoFiOfficeMain.wandDraggable", "source": "CatWand:LoFiOfficeDraggable"},
+      {"target": "WindowUnit/LoFiOfficeWindowController.imageMaterial", "source": "Assets/Materials/LoFiOfficeImage.mat"},
+      {"target": "RobinPerch/LoFiOfficeRobinController.imageMaterial", "source": "Assets/Materials/LoFiOfficeImage.mat"},
+      {"target": "RecordPlayerUnit/LoFiOfficeRecordPlayerController.imageMaterial", "source": "Assets/Materials/LoFiOfficeImage.mat"},
+      {"target": "RecordPlayerUnit/LoFiOfficeRecordPlayerController.armPivot", "source": "SceneObject RecordPlayerUnit/RecordArm (leave it EMPTY; script instantiates record_arm.glb into it)"},
+      {"target": "CatBedUnit/LoFiOfficeCatController.imageMaterial", "source": "Assets/Materials/LoFiOfficeImage.mat"},
+      {"target": "CatBedUnit/LoFiOfficeCatController.wandRoot", "source": "SceneObject CatWand"}
+    ],
+    "explicit_defaults": [
+      {"target": "WindowUnit/LoFiOfficeDraggable", "values": {"colliderSizeCm": [64, 52, 9], "colliderCenterCm": [0, 0, 2], "clickThresholdCm": 2, "allowRotation": true}},
+      {"target": "RecordPlayerUnit/LoFiOfficeDraggable", "values": {"colliderSizeCm": [35, 8, 12], "colliderCenterCm": [0, 4, 0], "clickThresholdCm": 2, "allowRotation": true}},
+      {"target": "TodoUnit/LoFiOfficeDraggable", "values": {"colliderSizeCm": [38, 33, 1], "colliderCenterCm": [0, 0, -1.5], "clickThresholdCm": 2, "allowRotation": true}},
+      {"target": "CatBedUnit/LoFiOfficeDraggable", "values": {"colliderSizeCm": [40, 14, 34], "colliderCenterCm": [0, 7, 0], "clickThresholdCm": 2, "allowRotation": true}},
+      {"target": "CatWand/LoFiOfficeDraggable", "values": {"colliderSizeCm": [35, 12, 4], "colliderCenterCm": [0, 0, 0], "clickThresholdCm": 2, "allowRotation": true}},
+      {"target": "LoFiOfficeRoot/LoFiOfficeMain", "values": {"seedTasks": ["Make supply list", "Update bio", "Return calls"], "startScene": "forest", "sfxVolume": 0.8}},
+      {"target": "RecordPlayerUnit/LoFiOfficeRecordPlayerController", "values": {"labelDiameterCm": 7, "labelCenterCm": [0, 6.6, 0], "armPivotLocalCm": [13, 6, -10], "armMeshScale": 18.934}}
+    ],
+    "do_not": [
+      "Do not instantiate record_arm.glb in the scene (the script fills RecordArm at runtime).",
+      "Do not create window image / robin / cat sprite / wand / record label quads (runtime-built).",
+      "Delete leftover '__orient_probe_holder' root (skeleton note)."
+    ]
+  }
+}

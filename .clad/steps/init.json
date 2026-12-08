@@ -1,0 +1,23 @@
+{
+  "step": "init",
+  "status": "ok",
+  "errors": [],
+  "deviations": [
+    "Asset Library lists UIKit 4.0.1 under the legacy display name 'SpectaclesUIKit'; it was installed by assetId in the previous attempt. Installed package descriptors report name 'package', so versions were matched by description and id."
+  ],
+  "retries": 1,
+  "project_ready": true,
+  "project_path": "C:/Users/swing/Downloads/specs-lens-project/Lo-Fi Office/Lo-Fi Office/Lo-Fi Office.esproj",
+  "project_saved": true,
+  "sik_installed": true,
+  "uikit_installed": true,
+  "sik_prefab": true,
+  "is_authorized": true,
+  "target_platform": "Spectacles",
+  "device_tracking": "World",
+  "scene_roots": ["Camera Object", "Lighting", "InteractionKit"],
+  "generator_deps": {"node": "v26.13.0", "blender": "missing", "fast3d_mcp": "OK", "specs_text_to_3d": "OK"},
+  "warnings": ["Blender CLI not found. The voxel backend (rigged GLBs, blocky aesthetic) is unavailable; animated content can still be code-authored via /mesh-builder-scripting."],
+  "blockers": [],
+  "packages_installed": ["UIKit 4.0.1", "Motion 4.0.0", "InteractionKit 4.0.0", "Icons 4.0.0"]
+}

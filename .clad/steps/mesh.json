@@ -1,0 +1,60 @@
+{
+  "step": "mesh",
+  "status": "ok",
+  "errors": [],
+  "deviations": [
+    "CatBed: live LS capture verify impossible (4 CaptureRuntimeViewTool timeouts, then blocked by an unrelated TS error in Assets/Scripts/LoFiOfficeMain.ts: missing ./LoFiOfficeTodoPanelUI, owned by the scripts/ui step); Blender missing. Facing bake skipped, mesh left UNSTAMPED (forward_axis unknown, completeness unverified) per doctrine. Bed is a near-symmetric oval so facing is low-risk; confirm post-instantiation.",
+    "WindowFrame: sill protrudes sillProtrusion=4 cm (default) in front of the frame as a landing ledge, so total depth is 9 cm (z -2.5..6.5) not 5; set sillProtrusion=0 for the exact 64x52x5 box. Material input must be wired to a vertex-color material (vertexBaseColorMaterial from SimpleVertexBaseColor package, install not confirmed); without it the component warns and renders nothing.",
+    "Provided GLBs record_player.glb / record_arm.glb measured read-only; native AABBs are much larger than their targets and unstamped (no canonical facing). Placement must scale them via a wrapper; not modified."
+  ],
+  "retries": 4,
+  "meshes": [
+    {
+      "name": "CatBed",
+      "path": "Assets/GeneratedMeshes/CatBed.glb",
+      "status": "ok",
+      "backend": "specs",
+      "aabb_cm": [40.0, 12.0, 34.0],
+      "aabb_center_offset_cm": [0.0, 6.0, 0.0],
+      "aabb_min_cm": [-20.0, 0.0, -17.0],
+      "forward_axis": "unknown",
+      "upright": "unknown",
+      "completeness": "unverified",
+      "grounded": true,
+      "normalized": true,
+      "animation_available": false,
+      "size_warning": false,
+      "shape": "raw 100x40x92.4 cm, flat=false sliver=false",
+      "finalization_receipt": { "mesh_name": "CatBed", "source": "service_collected", "status": "ok", "path": "Assets/GeneratedMeshes/CatBed.glb" }
+    },
+    {
+      "name": "WindowFrame",
+      "path": "Assets/Scripts/LoFiOfficeWindowFrame.ts",
+      "class_name": "LoFiOfficeWindowFrame",
+      "status": "ok",
+      "backend": "code",
+      "backend_reason": "plan requested backend=meshbuilder (parametric frame sized to a 60x45 image quad)",
+      "aabb_cm": [64.0, 52.0, 9.0],
+      "aabb_center_offset_cm": [0.0, 0.0, 2.0],
+      "aabb_min_cm": [-32.0, -26.0, -2.5],
+      "forward_axis": "+Z",
+      "upright": true,
+      "completeness": "unverified",
+      "grounded": false,
+      "normalized": false,
+      "notes": "Builds mesh + RenderMeshVisual in onAwake on its SceneObject. Opening 60x45 centred (x -30..30, y -22.5..22.5); sill top at local y=-22.5; front faces +Z (wall-mounted, viewer side). Inputs: material (required, vertex-color material), frameColor, sillColor, sillProtrusion (default 4; 0 => depth 5 cm). Public: getSillTopY() -> -22.5, getSillCentreZ(), getMeshVisual(). Compiles standalone; not yet attached or rendered."
+    }
+  ],
+  "provided_meshes": [
+    { "name": "record_player", "path": "Assets/record_player.glb", "native_aabb_cm": [95.4, 17.2, 21.6], "aabb_center_offset_cm": [-0.1, -0.1, 0.0], "orient_meta": "none (unstamped)", "target_cm": [35, 12, 30], "note": "native proportions do not match target (very wide in X, shallow in Z) - may include extra parts or lie rotated; check visually before scaling" },
+    { "name": "record_arm", "path": "Assets/record_arm.glb", "native_aabb_cm": [95.1, 42.9, 91.5], "aabb_center_offset_cm": [0.0, -0.1, -0.2], "orient_meta": "none (unstamped)", "target_cm": [4, 4, 18], "note": "native bounds far from a slim arm shape - likely large empty/extra geometry or different orientation; verify visually" }
+  ],
+  "rebind": {
+    "scope_source": "fresh scene query at re-bind time",
+    "rebound": [
+      { "name": "CatBed", "wrapper": "CatBedUnit/CatBed", "instance": "CatBedMesh", "wrapper_world_pos": [24, -55, -78], "mesh": "geometry_0", "instance_scale": [100, 100, 100], "wrapper_scale": [1, 1, 1], "saved": true }
+    ],
+    "skipped": [ { "name": "WindowFrame", "reason": "code backend, no GLB" } ],
+    "runtime_bounds_check": "not run - preview blocked by TS2307 in LoFiOfficeMain.ts"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "step": "fix-scripts-1",
+  "status": "partial",
+  "errors": ["RecompileTypeScriptTool timed out on 5 attempts; compile could not be confirmed via MCP"],
+  "deviations": [
+    "AmbienceController.safeStop: the existing guard was already (isPlaying || isPaused). It now returns early when audioTrack is unset, the component is disabled or not enabled in the hierarchy, or isPlaying() is false (isPaused branch dropped), and stops only after those checks. The try/catch stays as a backstop.",
+    "Checked types by hand against Support/StudioLib.d.ts: Component.isEnabledInHierarchy and AudioComponent.audioTrack (AudioTrackAsset | null) both exist"
+  ],
+  "retries": 5,
+  "files_changed": [
+    "Assets/Scripts/LoFiOfficeAmbienceController.ts",
+    "Assets/Scripts/LoFiOfficeCatController.ts"
+  ],
+  "recompile_status": "timeout"
+}

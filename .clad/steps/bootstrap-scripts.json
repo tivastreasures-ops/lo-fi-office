@@ -1,0 +1,49 @@
+{
+  "step": "bootstrap-scripts",
+  "status": "ok",
+  "errors": [],
+  "deviations": [
+    "Single VirtualScene apply (applies_used 1): the scripts were already compiled, so _addComponents set scriptAsset and the scalar, vec3, Material, SceneObject and Texture inputs in the same apply. Every value was read back from a fresh .virtual-scene.json and all are non-null and correct. Recompile after the apply succeeded.",
+    "The 13 script-component refs on LoFiOfficeMain went through scene-graphql setProperty REFERENCE (plain string UUIDs). All returned success:true and read back non-null from the VirtualScene read. getProperty returns {} for refs, so the VirtualScene read is the verification.",
+    "seedTasks (string[]) already holds the manifest values ['Make supply list','Update bio','Return calls'] from the in-code default, so no array write was needed.",
+    "LoFiOfficeWindowFrame was attached to WindowUnit (first ScriptComponent) with material=vertexBaseColorMaterial (70d03593). An AudioListenerComponent was added to Camera Object (d1a4662d).",
+    "Colliders are runtime-created by LoFiOfficeDraggable from colliderSizeCm/colliderCenterCm (written from the manifest explicit_defaults = target sizes). There are no wire-time ColliderComponents.",
+    "Placement is target-based. Edit-time GetBoundingBox only resolves the GLB units: RecordPlayerUnit [12.1..47.8, -18..-11.7, -109.2..-90.8] and CatBedUnit [-0.6..48.6, -55..-43, -100.8..-55.2]. Those are wrapper and child unions, and the CatBed z-span is larger than its 34 cm mesh, so it is likely partly a transform fallback. WindowUnit, TodoUnit and CatWand have no edit-time bounds because their visuals are built at runtime. No AABB intersections were found among the plan poses. TodoUnit's top edge (about y -28.5, z -80) and the WindowControls bar (y -31, z -99) touch in the orthographic front capture but are separated by about 19 cm in z, and in perspective the nearer Todo panel projects lower, so this is not counted as an overlap.",
+    "Viewport note: TodoUnit (y -45, z -80) and CatBedUnit (y -55, z -78) sit below the straight-ahead vertical band (about -34 cm at z -80). This is the plan's intended desk-level layout, which the user sees by looking down. Not moved; listed in viewport_escapes for audit-runtime to judge.",
+    "Baseline capture (orthographic front): the window frame, record player GLB, album sleeves, cat bed and Todo panel render. The window image quad, cat sprite and wand quads render as plain white or pale quads in the ortho capture, so texture assignment on the runtime-built ImageQuads is unconfirmed. audit-runtime should check this in a perspective capture.",
+    "Saved with model.project.save() (inside an ExecuteEditorCode call whose scene-walk part returned nothing because getAllSceneObjects is not available, but the save ran). Assets/Scene.scene mtime 17:56:21 and it contains LoFiOfficeMain/AudioListener. No orient/ZZProbe debris remains."
+  ],
+  "retries": 1,
+  "applies_used": 1,
+  "wired_inputs": [
+    "LoFiOfficeRoot/LoFiOfficeMain: windowControlsUI, albumSleevesUI, todoPanelUI, windowController, ambienceController, robinController, recordPlayerController, catController, windowDraggable, recordPlayerDraggable, todoDraggable, catBedDraggable, wandDraggable (scene-graphql REFERENCE, read back), startScene=forest, sfxVolume=0.8, seedTasks (default verified)",
+    "WindowUnit/LoFiOfficeWindowFrame.material=vertexBaseColorMaterial",
+    "WindowUnit/LoFiOfficeWindowController.imageMaterial=LoFiOfficeImage.mat",
+    "WindowUnit/LoFiOfficeDraggable: colliderSizeCm 64x52x9, center (0,0,2), clickThresholdCm 2, allowRotation true",
+    "RobinPerch/LoFiOfficeRobinController.imageMaterial=LoFiOfficeImage.mat",
+    "RecordPlayerUnit/LoFiOfficeRecordPlayerController: imageMaterial, armPivot=RecordArm, labelDiameterCm 7, labelCenterCm (0,6.6,0), armPivotLocalCm (13,6,-10), armMeshScale 18.934",
+    "RecordPlayerUnit/LoFiOfficeDraggable: 35x8x12 @ (0,4,0)",
+    "TodoUnit/LoFiOfficeDraggable: 38x33x1 @ (0,0,-1.5)",
+    "CatBedUnit/LoFiOfficeCatController: imageMaterial, wandRoot=CatWand",
+    "CatBedUnit/LoFiOfficeDraggable: 40x14x34 @ (0,7,0)",
+    "CatWand/LoFiOfficeDraggable: 35x12x4 @ (0,0,0)",
+    "WindowControls UI: forestIcon, beachIcon, rainIcon, curtainsIcon, ambienceIcon",
+    "AlbumSleeves UI: beachSleeve, flowerSleeve, moonSleeve",
+    "TodoUnit UI: checkIcon, addIcon, pulseIcon, pulseColor (1,0.92,0.6,1), strikeColor (0.85,0.8,0.75,1)",
+    "Camera Object: AudioListenerComponent added"
+  ],
+  "component_ids": {
+    "Main": "f0d4b8db-365f-40e7-b77a-9edece80bfab", "WindowFrame": "6667ee1e-97c2-4b21-a2f9-33e71423a039", "WindowController": "984d2a53-b7f8-40ef-b08f-3d15d2893d9e", "AmbienceController": "a7b405a5-0a5f-496c-92b4-774c78ff180b", "WindowDraggable": "46ba1fc7-9eea-4d71-bc28-61e678be17ed", "RobinController": "a6dcffeb-4139-4b2a-987e-9b52afa8450a", "RecordPlayerController": "22378117-d6f2-451b-9c06-cb12d5f2a2c6", "RecordPlayerDraggable": "02400094-9781-4da8-9adc-16a56dd339ce", "TodoDraggable": "bf53db3a-806b-468f-964b-189e9bb73aa8", "CatController": "42fa69d1-1142-42f4-bee9-b07f1052c9fa", "CatBedDraggable": "302abf59-b7cd-46b2-9b2e-00d61840ca7e", "WandDraggable": "b69a1427-ce34-48b6-8eeb-5c18b3ca8cfc", "AudioListener": "d1a4662d-8b1d-430a-b20a-c0897585f831"
+  },
+  "apply_errors": [],
+  "placement": {
+    "overlaps": [],
+    "containment_violations": [],
+    "viewport_escapes": ["TodoUnit (y -45 @ z -80) and CatBedUnit (y -55 @ z -78) below the straight-ahead band; intended desk-level layout, not moved"]
+  },
+  "synckit_hygiene": null,
+  "project_saved": true,
+  "created_roots": [],
+  "screenshot_paths": ["C:/Users/swing/Downloads/specs-lens-project/Lo-Fi Office/Lo-Fi Office/.clad/steps/bootstrap-scripts-baseline.jpg"],
+  "runtime_log_status": "clean"
+}

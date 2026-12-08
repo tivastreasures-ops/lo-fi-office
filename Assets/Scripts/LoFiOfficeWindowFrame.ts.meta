@@ -1,0 +1,56 @@
+- !<AssetImportMetadata/20e98fb6-1936-4351-b1dd-58a91a1598ae>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> 28502794-66d0-4703-807f-dff18f80f717
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> 28502794-66d0-4703-807f-dff18f80f717
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> be7337b4-fa9a-4f6f-b4fa-39ef1ec534c8
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/be7337b4-fa9a-4f6f-b4fa-39ef1ec534c8>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  RunInEditor: false
+  ComponentUid: ce49e952-6027-4238-a52c-75cb910299f2
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    frameColor: false
+    material: false
+    sillColor: false
+    sillProtrusion: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - material: !<reference.Material> 00000000-0000-0000-0000-000000000000
+      frameColor: !<Vec4> {x: 0.860000, y: 0.620000, z: 0.340000, w: 1.000000}
+      sillColor: !<Vec4> {x: 0.920000, y: 0.710000, z: 0.440000, w: 1.000000}
+      sillProtrusion: !<float> 4.000000
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - '// @input Asset.Material material {"hint":"Vertex-colour material (vertexBaseColorMaterial)"}'
+    - '// @input vec4 frameColor = {0.86,0.62,0.34,1} {"hint":"Honey-wood colour of the frame rails", "widget":"color"}'
+    - '// @input vec4 sillColor = {0.92,0.71,0.44,1} {"hint":"Colour of the sill (slightly lighter honey wood)", "widget":"color"}'
+    - '// @input float sillProtrusion = 4 {"hint":"How far the sill sticks out in front of the frame (cm)"}'

@@ -1,0 +1,53 @@
+- !<AssetImportMetadata/723af783-5480-4235-acaa-c10a35150394>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> 95ab067f-af13-485b-ab55-344f2ab0b244
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> 95ab067f-af13-485b-ab55-344f2ab0b244
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> 6d874a2e-5023-4bdf-9796-5eef5cc08a12
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/6d874a2e-5023-4bdf-9796-5eef5cc08a12>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  RunInEditor: false
+  ComponentUid: a2151f3b-f03c-43f7-8278-9c687e191f87
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    animationFps: false
+    imageMaterial: false
+    imageWidthCm: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - imageMaterial: !<reference.Material> 00000000-0000-0000-0000-000000000000
+      imageWidthCm: !<float> 60.000000
+      animationFps: !<float> 4.000000
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - '// @input Asset.Material imageMaterial {"hint":"Unlit alpha-blended image material (cloned per quad)"}'
+    - "// @input float imageWidthCm = 40 {\"hint\":\"Window width in cm; height follows the art's frame aspect\"}"
+    - '// @input float animationFps = 4 {"hint":"Window animation speed (frames per second)"}'

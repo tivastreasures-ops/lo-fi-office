@@ -1,0 +1,36 @@
+{
+  "step": "fix-scene-1",
+  "status": "ok",
+  "errors": [],
+  "deviations": [
+    "Issue 2/3 root cause: the two user GLBs are swapped in content (neither file modified). record_player.glb is the TONEARM (rod + gold pivot base + headshell, native 95.4x17.2x21.6 along X: pivot base at native x~0.395,z~-0.028, stylus tip at native x~-0.477). record_arm.glb is the full TURNTABLE DECK (orange case, platter, knobs on its +Z face, 4 feet; native 95.1x42.9x91.5). They do not share a coordinate frame: each one was normalized on its own to ~0.95 units on its longest axis.",
+    "Swap done in the scene only: a new record_arm.glb prefab instance (3741e1af) is now 'RecordPlayerMesh' under RecordPlayer, keeping the name. The old record_player.glb instance (a270a09e) moved under the RecordArm pivot and is renamed 'RecordArmMesh'. RecordArm now has a child, so LoFiOfficeRecordPlayerController skips its runtime RECORD_ARM_PREFAB instantiate. Without that child, the controller would instantiate the DECK as the arm. The scripts owner may want to point RECORD_ARM_PREFAB at record_player.glb in LoFiOfficeSceneContracts.ts (I did not edit any .ts).",
+    "armPivotLocalCm and armMeshScale only take effect on the controller's fallback path (armPivot unwired / RecordArm empty). The arm actually used is placed by the RecordArm scene transform, which I set to match.",
+    "Deck is 35.0 x 15.8 x 33.7 cm, taller than the ~12 cm target, because the asset's proportions include feet and a raised platter. Uniform scale kept to avoid distortion.",
+    "Tonearm base hovers ~0.7 cm above the deck-top margin. I made that trade so the stylus sits at platter-top height (14.5 cm) without clipping into the platter.",
+    "lavender_record.png is an angled perspective render of a whole vinyl, not a top-down label. labelDiameterCm=28 makes the record cover the platter (~24 cm visible disc); the image's own perspective is baked in.",
+    "ENABLE_BASE_TEX enabled; baseTex left null on the material (scripts clone it and set baseTex at runtime). Verified: runtime quads now show images."
+  ],
+  "retries": 4,
+  "project_saved": true,
+  "screenshot_paths": [
+    "C:/Users/swing/Downloads/specs-lens-project/Lo-Fi Office/Lo-Fi Office/.clad/steps/screens/fix-scene-1-headless-preview.jpg",
+    "C:/Users/swing/Downloads/specs-lens-project/Lo-Fi Office/Lo-Fi Office/.clad/steps/screens/fix-scene-1-recordplayer-iso.jpg",
+    "C:/Users/swing/Downloads/specs-lens-project/Lo-Fi Office/Lo-Fi Office/.clad/steps/screens/fix-scene-1-recordplayer-front.jpg"
+  ],
+  "material_fix": {
+    "asset": "Assets/Materials/LoFiOfficeImage.mat",
+    "id": "897f8fbd-7efc-4142-8e48-c4c5004efc97",
+    "change": "passInfos.0.ENABLE_BASE_TEX = true",
+    "verified_on_disk": "Defines now include ENABLE_BASE_TEX"
+  },
+  "transforms_applied": [
+    { "object": "RecordPlayerUnit/RecordPlayer/RecordPlayerMesh", "id": "41700844-9f5a-4770-ae5f-f7bf18f79506", "source": "record_arm.glb (deck), new prefab instance", "position": [0, 4.735, 0], "rotation": [0, 0, 0], "scale": [36.8, 36.8, 36.8], "result": "deck 35.0x15.8x33.7 cm, bottom at unit y=0, knobs face +Z (user), deck top y=13.2, platter top y=14.5, platter centre (0.2, 0.16), radius ~13.1 cm" },
+    { "object": "RecordPlayerUnit/RecordArm", "id": "531c95df-f83d-4fd4-ac95-90b89b4af9a3", "position": [15.5, 13.9, 12], "rotation": [0, 0, 0], "scale": [1, 1, 1], "result": "pivot axis at front-right deck corner; rest points -Z (back), +25 deg yaw swings stylus onto record at ~9.6 cm from the spindle" },
+    { "object": "RecordPlayerUnit/RecordArm/RecordArmMesh", "id": "a270a09e-5d5b-43a7-939f-ffa3131de221", "source": "record_player.glb (tonearm), existing instance reparented and renamed", "position": [-0.67, 2.09, -9.48], "rotation": [0, -90, 0], "scale": [24, 24, 24], "result": "arm ~20.9 cm pivot-to-stylus, ~4.1 cm tall; base bottom at pivot y=0, pivot axis at RecordArm origin" }
+  ],
+  "inputs_set": [
+    { "component": "LoFiOfficeRecordPlayerController 22378117-d6f2-451b-9c06-cb12d5f2a2c6", "armMeshScale": 24, "armPivotLocalCm": [15.5, 13.9, 12], "labelCenterCm": [0.2, 14.62, 0.16], "labelDiameterCm": 28 },
+    { "component": "LoFiOfficeDraggable 02400094-9781-4da8-9adc-16a56dd339ce", "colliderSizeCm": [37, 18, 34], "colliderCenterCm": [0.5, 9, 0] }
+  ]
+}

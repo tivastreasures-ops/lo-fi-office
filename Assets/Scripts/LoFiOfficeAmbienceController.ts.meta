@@ -1,0 +1,56 @@
+- !<AssetImportMetadata/5250d79f-cf8d-424d-8d99-94c133642d33>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> 8c96caba-56a7-4020-871d-026717699c35
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> 8c96caba-56a7-4020-871d-026717699c35
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> b654e50d-367b-4aad-9760-cefa8f98b7f6
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/b654e50d-367b-4aad-9760-cefa8f98b7f6>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  RunInEditor: false
+  ComponentUid: c379eb66-accd-492a-8a53-c2529b243b2f
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    ambienceVolume: false
+    defaultOn: false
+    thunderMaxSec: false
+    thunderMinSec: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - ambienceVolume: 0.700000
+      thunderMinSec: !<float> 20.000000
+      thunderMaxSec: !<float> 60.000000
+      defaultOn: true
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - '// @input float ambienceVolume = 0.7 {"hint":"Base volume for ambience layers and thunder (0..1)"}'
+    - '// @input float thunderMinSec = 20 {"hint":"Minimum seconds between thunder one-shots (rain only)"}'
+    - '// @input float thunderMaxSec = 60 {"hint":"Maximum seconds between thunder one-shots (rain only)"}'
+    - '// @input bool defaultOn = true {"hint":"Main reads this to seed the initial enabled state; this script never auto-plays from it"}'

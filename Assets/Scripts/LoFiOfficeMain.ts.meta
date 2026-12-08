@@ -1,0 +1,101 @@
+- !<AssetImportMetadata/ec5abc1e-7327-4511-b71c-9e828c24af20>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> 000162c3-309c-424b-9288-51ff873528c8
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> 000162c3-309c-424b-9288-51ff873528c8
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> eabde77e-537b-4f5f-b9b3-81f9e1c864bc
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/eabde77e-537b-4f5f-b9b3-81f9e1c864bc>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  RunInEditor: false
+  ComponentUid: 418821b9-8dfa-4c70-b071-d76458e770b6
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    albumSleevesUI: false
+    ambienceController: false
+    catBedDraggable: false
+    catController: false
+    debugColliders: false
+    debugLogs: false
+    recordPlayerController: false
+    recordPlayerDraggable: false
+    robinController: false
+    seedTasks: false
+    sfxVolume: false
+    startScene: false
+    todoDraggable: false
+    todoPanelUI: false
+    wandDraggable: false
+    windowController: false
+    windowControlsUI: false
+    windowDraggable: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - debugColliders: false
+      debugLogs: false
+      windowControlsUI: !<MappingBased.AssignableType_1> 00000000-0000-0000-0000-000000000000
+      albumSleevesUI: !<MappingBased.AssignableType_2> 00000000-0000-0000-0000-000000000000
+      todoPanelUI: !<MappingBased.AssignableType_3> 00000000-0000-0000-0000-000000000000
+      windowController: !<MappingBased.AssignableType_4> 00000000-0000-0000-0000-000000000000
+      ambienceController: !<MappingBased.AssignableType_5> 00000000-0000-0000-0000-000000000000
+      robinController: !<MappingBased.AssignableType_6> 00000000-0000-0000-0000-000000000000
+      recordPlayerController: !<MappingBased.AssignableType_7> 00000000-0000-0000-0000-000000000000
+      catController: !<MappingBased.AssignableType_8> 00000000-0000-0000-0000-000000000000
+      windowDraggable: !<MappingBased.AssignableType_9> 00000000-0000-0000-0000-000000000000
+      recordPlayerDraggable: !<MappingBased.AssignableType_10> 00000000-0000-0000-0000-000000000000
+      todoDraggable: !<MappingBased.AssignableType_11> 00000000-0000-0000-0000-000000000000
+      catBedDraggable: !<MappingBased.AssignableType_12> 00000000-0000-0000-0000-000000000000
+      wandDraggable: !<MappingBased.AssignableType_13> 00000000-0000-0000-0000-000000000000
+      seedTasks: !<string[]>
+        - Make supply list
+        - Update bio
+        - Return calls
+      startScene: forest
+      sfxVolume: 0.800000
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - '// @input bool debugColliders {"hint":"Wireframe every collider for hit-zone debugging (takes effect on preview restart)"}'
+    - '// @input bool debugLogs {"hint":"Verbose state logging"}'
+    - // @input AssignableType_1 windowControlsUI
+    - // @input AssignableType_2 albumSleevesUI
+    - // @input AssignableType_3 todoPanelUI
+    - // @input AssignableType_4 windowController
+    - // @input AssignableType_5 ambienceController
+    - // @input AssignableType_6 robinController
+    - // @input AssignableType_7 recordPlayerController
+    - // @input AssignableType_8 catController
+    - // @input AssignableType_9 windowDraggable
+    - // @input AssignableType_10 recordPlayerDraggable
+    - // @input AssignableType_11 todoDraggable
+    - // @input AssignableType_12 catBedDraggable
+    - // @input AssignableType_13 wandDraggable
+    - '// @input string[] seedTasks = {"Make supply list","Update bio","Return calls"} {"hint":"Tasks shown at start (max 6)"}'
+    - '// @input string startScene = "forest" {"hint":"forest | beach | rain | curtains"}'
+    - '// @input float sfxVolume = 0.8 {"hint":"UI click / tick volume"}'

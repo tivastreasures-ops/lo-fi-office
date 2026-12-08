@@ -1,0 +1,1 @@
+{"path": "Assets/Scripts/LoFiOfficeAudioController.ts", "role": "Plain TS class (not a component) for non-spatial UI SFX: creates UiClickAudio/UiTaskTickAudio child objects with LowLatency AudioComponents under the host; playClick/playTaskTick/setVolume, never throws", "inputs": [], "exports": ["LoFiOfficeAudioController"], "concerns": "none"}

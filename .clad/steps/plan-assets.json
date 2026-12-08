@@ -1,0 +1,63 @@
+{
+  "step": "plan-assets",
+  "status": "ok",
+  "errors": [],
+  "deviations": [
+    "Provided-asset constraint: record player meshes, all music, all ambience/thunder audio, window scenes, sleeves, cat/robin sprite sheets and wand image are reused from Assets/ by exact filename (entries flagged provided:true / listed in provided_assets) - no generation jobs for them.",
+    "No BackgroundMusic generated: the three provided album loops are the music (music entries flagged provided:true).",
+    "WindowFrame is planned as code-built MeshBuilder geometry (simple honey-wood frame) rather than AI generation, per 'prefer primitives'. CatBed is the only AI-generated mesh.",
+    "Cat, robin and wand are flipbook/billboard image quads built from provided textures (no meshes)."
+  ],
+  "retries": 0,
+  "tier": "interactive",
+  "theme": {
+    "style": "soft stylized, clean, gently rounded forms",
+    "palette": "warm pastels - honey wood, cream, blush pink, lavender, sage green, butter yellow; light values only, nothing dark",
+    "mood": "cozy, calm, lo-fi relaxed"
+  },
+  "assets": [
+    { "type": "mesh", "name": "CatBed", "description": "round plush pet bed, low wide oval with a thick puffy rolled rim and a soft sunken cushion center; blush pink rim with cream cushion and subtle stitched seams", "animate": "no", "rest": "upright", "target_size_cm": { "x": 40, "y": 12, "z": 34 }, "backend": "default" },
+    { "type": "mesh", "name": "WindowFrame", "description": "rectangular honey-wood window frame with a thin cross mullion-free opening, rounded edges and a shallow sill ledge along the bottom; light honey wood; front face seen head-on", "animate": "no", "rest": "wall_mounted", "target_size_cm": { "x": 64, "y": 52, "z": 5 }, "backend": "meshbuilder", "notes": "code-built frame around a 60x45 cm image quad that swaps forest/beach/rain/curtains_window.png; sill holds the window button row and robin landing spot" },
+    { "type": "mesh", "name": "RecordPlayer", "provided": true, "path": "Assets/record_player.glb", "animate": "no", "rest": "upright", "target_size_cm": { "x": 35, "y": 12, "z": 30 }, "description": "provided record player base; platter spins at runtime with lavender_record.png label" },
+    { "type": "mesh", "name": "RecordArm", "provided": true, "path": "Assets/record_arm.glb", "animate": "no", "rest": "upright", "target_size_cm": { "x": 4, "y": 4, "z": 18 }, "description": "provided tonearm; swung by script onto the record when an album plays" },
+    { "type": "music", "name": "BeachAlbum", "provided": true, "path": "Assets/beach_album_lofi.mp3", "sleeve": "Assets/beach_sleeve.png", "description": "provided album loop" },
+    { "type": "music", "name": "FlowerAlbum", "provided": true, "path": "Assets/flower_album_lofi.mp3", "sleeve": "Assets/flower_sleeve.png", "description": "provided album loop" },
+    { "type": "music", "name": "RainAlbum", "provided": true, "path": "Assets/rain_album_lofi.mp3", "sleeve": "Assets/moon_sleeve.png", "description": "provided album loop" },
+    { "type": "sfx", "name": "ForestAmbience", "provided": true, "path": "Assets/forest_sfx.mp3", "description": "provided forest ambience loop (spatial, from window)" },
+    { "type": "sfx", "name": "BeachAmbience", "provided": true, "paths": ["Assets/beach_sfx.mp3", "Assets/beach_sfx_2.mp3"], "description": "provided beach ambience layers" },
+    { "type": "sfx", "name": "RainAmbience", "provided": true, "paths": ["Assets/rain_1_sfx.mp3", "Assets/rain_2_sfx.mp3"], "description": "provided rain ambience layers" },
+    { "type": "sfx", "name": "Thunder", "provided": true, "paths": ["Assets/thunder_1_sfx.mp3", "Assets/thunder_2_sfx.mp3", "Assets/thunder_3_sfx.mp3"], "description": "provided occasional thunder one-shots over rain" },
+    { "type": "sfx", "name": "ButtonClick", "description": "soft rounded wooden UI tick, warm and quiet, very short, no harsh high end" },
+    { "type": "sfx", "name": "TaskTick", "description": "gentle pencil-scratch swish with a tiny soft chime tail, under half a second, for striking a to-do task" },
+    { "type": "sfx", "name": "NeedleDrop", "description": "short soft vinyl needle drop: muffled thump then a brief warm crackle, about one second" },
+    { "type": "icon", "name": "forest", "description": "Forest window scene button" },
+    { "type": "icon", "name": "beach_access", "description": "Beach window scene button" },
+    { "type": "icon", "name": "rainy", "description": "Rain window scene button" },
+    { "type": "icon", "name": "curtains_closed", "description": "Close curtains button" },
+    { "type": "icon", "name": "volume_up", "description": "Ambience on/off toggle" },
+    { "type": "icon", "name": "add", "description": "Add task button" },
+    { "type": "icon", "name": "auto_awesome", "description": "Pulse glow toggle" },
+    { "type": "icon", "name": "check_circle", "description": "Ticked task marker" },
+    { "type": "ui", "name": "LoFiOfficeUI", "description": "World-space UIKit controls for the window, record player sleeves and to-do panel; light pastel surfaces with dark-free, light readable text", "elements": [
+      { "element": "button-row", "name": "windowControls", "description": "Row of four big capsule buttons on the window sill (Forest, Beach, Rain, Close) plus an ambience toggle; selected scene highlighted", "labels": ["Forest", "Beach", "Rain", "Close", "Ambience"], "container": "frame", "icons": ["forest", "beach_access", "rainy", "curtains_closed", "volume_up"] },
+      { "element": "button-row", "name": "albumSleeves", "description": "Three large square image buttons beside the record player using beach_sleeve.png, flower_sleeve.png, moon_sleeve.png; the playing album highlighted", "labels": ["Beach", "Flower", "Moon"], "container": "none" },
+      { "element": "panel", "name": "todoPanel", "description": "About 30x25 cm to-do list: title, vertical list of task rows (click toggles strike-through), Add task button, Pulse toggle; supports up to 6 rows", "labels": ["To-Do", "Make supply list", "Update bio", "Return calls", "A longer task name typed in here", "Add task", "Pulse"], "container": "frame", "icons": ["add", "auto_awesome", "check_circle"] }
+    ]}
+  ],
+  "provided_assets": {
+    "window_textures": ["Assets/forest_window.png", "Assets/beach_window.png", "Assets/rain_window.png", "Assets/curtains_window.png"],
+    "record_label_texture": "Assets/lavender_record.png",
+    "sleeve_textures": ["Assets/beach_sleeve.png", "Assets/flower_sleeve.png", "Assets/moon_sleeve.png"],
+    "sprite_sheets": [
+      { "path": "Assets/cat-wake-sleep-4x2.png", "cols": 4, "rows": 2, "display_size_cm": { "x": 30, "y": 22 }, "notes": "billboard quad seated in CatBed" },
+      { "path": "Assets/cat-swat-5x2.png", "cols": 5, "rows": 2, "display_size_cm": { "x": 30, "y": 22 } },
+      { "path": "Assets/robin-5x2.png", "cols": 5, "rows": 2, "display_size_cm": { "x": 10, "y": 10 }, "notes": "lands on WindowFrame sill during forest scene" }
+    ],
+    "cat_toy_texture": { "path": "Assets/cat_toy_wand.png", "display_size_cm": { "x": 35, "y": 12 }, "notes": "draggable image quad, ~35 cm long" }
+  },
+  "notes": [
+    "All brief-listed provided files verified present in Assets/.",
+    "Assets/ also contains 'Cozy Cat Wake-and-Sleep Animation Sheet.png' and 'Playful Cat Bed Swat Animation Sprite Sheet.png' (apparent duplicates/originals of the cat sheets) and a 'lo-fi' folder; brief names cat-wake-sleep-4x2.png / cat-swat-5x2.png, so use those and ignore the others.",
+    "Record player glb native scale/orientation unknown until imported; scale to target_size_cm x=35."
+  ]
+}

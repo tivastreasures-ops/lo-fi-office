@@ -1,0 +1,62 @@
+- !<AssetImportMetadata/8497a40d-42bc-4927-bfec-c759b38bc585>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> d08c4607-513a-4fea-8a48-18fe86abad37
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> d08c4607-513a-4fea-8a48-18fe86abad37
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> c41b6b35-fb12-4638-bfd6-2534564c8b05
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/c41b6b35-fb12-4638-bfd6-2534564c8b05>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  RunInEditor: false
+  ComponentUid: 898764cc-1593-4703-9e0c-c3370262d8e0
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    flipbookFps: false
+    imageMaterial: false
+    perchSec: false
+    robinSizeCm: false
+    visitMaxSec: false
+    visitMinSec: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - imageMaterial: !<reference.Material> 00000000-0000-0000-0000-000000000000
+      visitMinSec: !<float> 60.000000
+      visitMaxSec: !<float> 180.000000
+      flipbookFps: !<float> 10.000000
+      robinSizeCm: !<float> 10.000000
+      perchSec: !<float> 6.000000
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - '// @input Asset.Material imageMaterial {"hint":"Unlit, alpha-blended image material (cloned per quad)"}'
+    - '// @input float visitMinSec = 60 {"hint":"Minimum seconds between robin visits while the forest scene is shown"}'
+    - '// @input float visitMaxSec = 180 {"hint":"Maximum seconds between robin visits while the forest scene is shown"}'
+    - '// @input float flipbookFps = 10 {"hint":"Flipbook frames per second while flying (perched plays at half)"}'
+    - '// @input float robinSizeCm = 10 {"hint":"Robin sprite size in cm (square)"}'
+    - '// @input float perchSec = 6 {"hint":"Seconds the robin stays perched on the sill"}'

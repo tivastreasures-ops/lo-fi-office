@@ -1,0 +1,53 @@
+- !<AssetImportMetadata/4ae9ca4b-41b0-4a50-a0dc-46a6f089cd2f>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> c902c9f3-f28e-4214-b4ad-3f59122d14ea
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> c902c9f3-f28e-4214-b4ad-3f59122d14ea
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> 50dd96e5-5100-4cee-9603-146987a5fdd5
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/50dd96e5-5100-4cee-9603-146987a5fdd5>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  RunInEditor: false
+  ComponentUid: 301c7e58-6436-4493-a533-01992bdd9e0c
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    beachSleeve: false
+    flowerSleeve: false
+    moonSleeve: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - beachSleeve: !<reference.Texture> 00000000-0000-0000-0000-000000000000
+      flowerSleeve: !<reference.Texture> 00000000-0000-0000-0000-000000000000
+      moonSleeve: !<reference.Texture> 00000000-0000-0000-0000-000000000000
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - "// @input Asset.Texture beachSleeve {\"hint\":\"Sleeve art for the 'beach' album (falls back to Assets/beach_sleeve.png)\"}"
+    - "// @input Asset.Texture flowerSleeve {\"hint\":\"Sleeve art for the 'flower' album (falls back to Assets/flower_sleeve.png)\"}"
+    - "// @input Asset.Texture moonSleeve {\"hint\":\"Sleeve art for the 'moon' album (falls back to Assets/moon_sleeve.png)\"}"

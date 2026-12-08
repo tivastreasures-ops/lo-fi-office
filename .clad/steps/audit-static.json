@@ -1,0 +1,43 @@
+{
+  "step": "audit-static",
+  "status": "partial",
+  "errors": [],
+  "deviations": [
+    "requireAsset lint: all 29 string-literal paths resolve on disk (SceneContracts, AlbumSleevesUI).",
+    "Hard Rule 3 greps clean: no Component.Text/UIKit import in non-UI scripts, no hand-rolled RenderMeshVisual/collider buttons in *UI.ts (found 0 matches: 0 carve-out, 0 violations); no theme-private writes; no BackPlate; no hand-made close button (WindowControlsUI 'Close' is the curtains scene toggle, not a dismiss).",
+    "Music: album tracks play(-1) in RecordPlayerController:199, ambience play(-1) in AmbienceController:164; one-shots (needle, thunder, UI SFX) correctly play(1).",
+    "Scripts-step claim 'brightness_5 is not referenced at all' is wrong: LoFiOfficeTodoPanelUI.ts:185 loads ../Icons/brightness_5.png as the Pulse button leadingIcon fallback (used at :252). add_circle is loaded at :184.",
+    "Manifest-disk-scripts: all 8 icons, 3 generated SFX, provided mp3s/pngs, record_arm.glb on disk and referenced; CatBed.glb and record_player.glb are scene-placed (no script reference expected); WindowFrame code-built. Scene placement is audit-runtime's scope."
+  ],
+  "retries": 0,
+  "issues": [
+    {
+      "category": "requireAsset-non-literal",
+      "severity": "hard",
+      "file": "Assets/Scripts/LoFiOfficeTodoPanelUI.ts",
+      "detail": "loadIcon() (line 351) calls requireAsset(path) with a variable, not a string literal. Lens Studio resolves requireAsset statically, so the paths at lines 183-185 (check_circle, add_circle, brightness_5) are not bundled; at runtime the call throws/returns null, the try/catch swallows it, and the check, Add and Pulse buttons go icon-less unless the checkIcon/addIcon/pulseIcon @inputs are wired. Fix: inline literal requireAsset(\"../Icons/<name>.png\") per icon (e.g. a const map of literals) and pass the Texture into loadIcon.",
+      "responsible_step": "ui"
+    },
+    {
+      "category": "requireAsset-non-literal",
+      "severity": "hard",
+      "file": "Assets/Scripts/LoFiOfficeWindowControlsUI.ts",
+      "detail": "Same pattern: loadIcon() (line 177) calls requireAsset(path) with a variable; paths at lines 130-133 and 143 (forest, beach_access, rainy, curtains_closed, volume_up) are never literal, so all five scene/ambience button icons are missing at runtime unless the *Icon @inputs are wired. Fix: literal requireAsset per icon.",
+      "responsible_step": "ui"
+    },
+    {
+      "category": "file-size",
+      "severity": "soft",
+      "file": "Assets/Scripts/LoFiOfficeTodoPanelUI.ts",
+      "detail": "439 lines (>400) with no header-comment reason. Candidate split: row factory/strike-line cell building and the pulse-glow tick out of the panel component.",
+      "responsible_step": "ui"
+    },
+    {
+      "category": "exposure-knob-cap",
+      "severity": "soft",
+      "file": "Assets/Scripts/LoFiOfficeCatController.ts",
+      "detail": "Interactive tier, but 9 tunable @inputs (swatRadiusCm, idleSleepSec, flipbookFps, spriteWidthCm, spriteHeightCm, spriteLocalPosCm, wandWidthCm, wandHeightCm, wandTipLocalCm) beyond the ~6 cap. Keep swatRadiusCm/idleSleepSec/flipbookFps; demote sprite/wand dimension and offset values to in-code constants.",
+      "responsible_step": "scripts"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "step": "icon",
+  "status": "ok",
+  "errors": [],
+  "deviations": [
+    "auto_awesome not in IconSelector database; substituted brightness_5 (glow/radiance) -> Assets/Icons/brightness_5.png, load via requireAsset(\"../Icons/brightness_5.png\")",
+    "add: IconSelector reported success (assetId fa8784e1-392b-4a05-a6cc-55cb2dca36d1) on 3 attempts but no add.png was ever written to disk; substituted add_circle -> Assets/Icons/add_circle.png, load via requireAsset(\"../Icons/add_circle.png\")"
+  ],
+  "retries": 3,
+  "imported": [
+    {"name": "forest", "path": "Assets/Icons/forest.png", "bytes": 18063},
+    {"name": "beach_access", "path": "Assets/Icons/beach_access.png", "bytes": 17651},
+    {"name": "rainy", "path": "Assets/Icons/rainy.png", "bytes": 13972},
+    {"name": "curtains_closed", "path": "Assets/Icons/curtains_closed.png", "bytes": 11103},
+    {"name": "volume_up", "path": "Assets/Icons/volume_up.png", "bytes": 16643},
+    {"name": "add_circle", "path": "Assets/Icons/add_circle.png", "bytes": 16203},
+    {"name": "brightness_5", "path": "Assets/Icons/brightness_5.png", "bytes": 18378},
+    {"name": "check_circle", "path": "Assets/Icons/check_circle.png", "bytes": 16519}
+  ],
+  "failed_icons": []
+}

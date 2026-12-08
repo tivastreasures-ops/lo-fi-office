@@ -1,0 +1,12 @@
+{
+  "step": "fix-ui-1",
+  "status": "partial",
+  "errors": ["RecompileTypeScriptTool timed out 3/3 attempts; compile not verified"],
+  "deviations": ["Soft issue: LoFiOfficeTodoPanelUI.ts not split; added one-line header comment explaining why"],
+  "retries": 2,
+  "files_changed": [
+    "Assets/Scripts/LoFiOfficeTodoPanelUI.ts",
+    "Assets/Scripts/LoFiOfficeWindowControlsUI.ts"
+  ],
+  "recompile_status": "unverified (timeout)"
+}

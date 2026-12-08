@@ -1,0 +1,52 @@
+{
+  "step": "ui",
+  "status": "ok",
+  "errors": [],
+  "deviations": [
+    "UIKitHelpers.ts not copied: helper stamped UIKit 4.0.0, installed 4.0.1. Each module is self-contained and composes against the installed declarations.",
+    "Backing is a pastel UIKit RoundedRectangle, not a Frame (plan said container 'frame'). The unit roots carry LoFiOfficeDraggable (Interactable + InteractableManipulation), and a Frame's own translate/scale would fight it.",
+    "Each module builds its UIKit subtree at runtime (in OnStartEvent) under one child host '<ClassName>Panel' at local z +0.5 on its scene-authored unit root (WindowControls / AlbumSleeves / TodoUnit). bootstrap-ui only creates the roots, so there are no scene-authored sub-hosts.",
+    "Album sleeves have no text captions (the 12x12 cells leave no room). The labels survive as SceneObject names Sleeve_Beach / Sleeve_Flower / Sleeve_Moon.",
+    "Todo rows use TextSizing.Hug (in 4.0.1, Fit truncates). Row hosts set both overrideWidth=35.6 and overrideHeight=3 so naked-FlexItem scaling stays at 1.",
+    "Icons: add -> add_circle.png, auto_awesome -> brightness_5.png, the icon step's substitutes, used as code fallbacks behind @input addIcon / pulseIcon.",
+    "Toggle highlight sync: on click the module updates state optimistically, emits the event, then re-syncs every button's isOn one frame later through one reusable DelayedCallbackEvent. Main's setter push is authoritative.",
+    "Runtime render not verified here: the modules are not yet attached (step-bootstrap-ui attaches them). Depth separation is applied by construction: Canvas on each panel host, backing at z 0, content +0.1, overlays +0.6. Verify each '[<ClassName>] built' log and the visuals after bootstrap."
+  ],
+  "retries": 0,
+  "modules": [
+    {
+      "path": "Assets/Scripts/LoFiOfficeWindowControlsUI.ts",
+      "class_name": "LoFiOfficeWindowControlsUI",
+      "root": "WindowControls",
+      "public_methods": ["setSelectedScene(scene: string): void", "setAmbienceOn(on: boolean): void", "getSelectedScene(): string", "isAmbienceOn(): boolean"],
+      "events": ["onSceneSelected: PublicApi<string>", "onAmbienceToggled: PublicApi<boolean>"],
+      "inputs": ["forestIcon?: Texture", "beachIcon?: Texture", "rainIcon?: Texture", "curtainsIcon?: Texture", "ambienceIcon?: Texture"],
+      "added_methods": ["getSelectedScene", "isAmbienceOn"]
+    },
+    {
+      "path": "Assets/Scripts/LoFiOfficeAlbumSleevesUI.ts",
+      "class_name": "LoFiOfficeAlbumSleevesUI",
+      "root": "AlbumSleeves",
+      "public_methods": ["setPlayingAlbum(albumId: string | null): void", "getPlayingAlbum(): string | null"],
+      "events": ["onAlbumSelected: PublicApi<string>"],
+      "inputs": ["beachSleeve?: Texture", "flowerSleeve?: Texture", "moonSleeve?: Texture"],
+      "added_methods": ["getPlayingAlbum"]
+    },
+    {
+      "path": "Assets/Scripts/LoFiOfficeTodoPanelUI.ts",
+      "class_name": "LoFiOfficeTodoPanelUI",
+      "root": "TodoUnit",
+      "public_methods": ["setTasks(tasks: {text: string, done: boolean}[]): void", "setTaskDone(index: number, done: boolean): void", "setPulseOn(on: boolean): void", "setAddTaskEnabled(enabled: boolean): void", "isTaskStruck(index: number): boolean", "getTaskCount(): number", "isPulseOn(): boolean"],
+      "events": ["onTaskToggled: PublicApi<number>", "onAddTaskRequested: PublicApi<void>", "onPulseToggled: PublicApi<boolean>"],
+      "inputs": ["pulseColor: vec4", "pulsePeriodSec: number = 2.5", "strikeColor: vec4", "checkIcon?: Texture", "addIcon?: Texture", "pulseIcon?: Texture"],
+      "added_methods": ["getTaskCount", "isPulseOn"]
+    }
+  ],
+  "icons_used": ["Assets/Icons/forest.png", "Assets/Icons/beach_access.png", "Assets/Icons/rainy.png", "Assets/Icons/curtains_closed.png", "Assets/Icons/volume_up.png", "Assets/Icons/check_circle.png", "Assets/Icons/add_circle.png", "Assets/Icons/brightness_5.png"],
+  "text_only_fallbacks": [],
+  "requires_assets": ["Assets/beach_sleeve.png", "Assets/flower_sleeve.png", "Assets/moon_sleeve.png"],
+  "ui_packages": {
+    "UIKit": {"installed_version": "4.0.1", "contract": "references/uikit-4.0.md", "imports_verified": true},
+    "InteractionKit": {"installed_version": "4.0.0"}
+  }
+}

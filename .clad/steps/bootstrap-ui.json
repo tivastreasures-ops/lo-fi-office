@@ -1,0 +1,32 @@
+{
+  "step": "bootstrap-ui",
+  "status": "ok",
+  "errors": [],
+  "deviations": [
+    "Texture @inputs (WindowControls icons, AlbumSleeves sleeves, TodoUnit icons/pulseColor/strikeColor) NOT wired here: input wiring belongs to bootstrap-scripts (this half has a 1-apply budget, and @input slots only register after recompile). All three are optional and each module has a requireAsset fallback to the same paths. bootstrap-scripts should wire them. UI ScriptComponent ids: WindowControls=bf255aff-2649-4bc6-98b1-8d25dbe59f02, AlbumSleeves=e9222f2c-2d4e-4a04-811c-823caaf10731, TodoUnit=8e62d6e6-d919-4816-a946-cbb9c50e40c3.",
+    "UI ScriptComponents attached to the existing skeleton roots WindowControls / AlbumSleeves / TodoUnit, matched by UUID. No new UI roots were created.",
+    "ThemeManager created and moved to root index 0 with reparentSceneObject(tm, null, 0). _theme reads back 'System3' (the script default), so it needed no input write. ThemeManager ScriptComponent=38e7ae81-9095-4cbd-a42f-aecfbec69070.",
+    "__orient_probe_holder was already absent from the scene at read time, so there was nothing to delete. Confirmed: rootSceneObjects(nameContains:'orient') returned [].",
+    "record_arm.glb NOT instantiated, per the coordinator's correction. RecordArm (531c95df-f83d-4fd4-ac95-90b89b4af9a3) stays an empty wrapper at its pose, and LoFiOfficeRecordPlayerController fills it at runtime. ObjectPrefab id if needed: 3741e1af-3653-42bf-aad2-ebe9c756ee46.",
+    "Window-frame vertex-colour material: no vertex-colour preset exists and the Unlit graph has no vertex-colour option, so the SimpleVertexBaseColor.lspkg package (from the mesh-builder-scripting skill) was imported with importExternalFileAsync (InstallLensStudioPackage is not available). Wire LoFiOfficeWindowFrame.material to vertexBaseColorMaterial @id:70d03593-c7b4-410a-ae5c-75cb82ee32dc (Packages/SimpleVertexBaseColor.lspkg). A temporary Unlit LoFiOfficeVertexColor.mat made by the apply was removed.",
+    "Assets/Materials/LoFiOfficeImage.mat (id 897f8fbd-7efc-4142-8e48-c4c5004efc97) created with the Unlit preset, then pass 0 set by Editor API: blendMode=PremultipliedAlphaAuto(14), twoSided=true, depthWrite=false. baseColor left at the preset default. The preset also wrote Assets/Materials/unlit.graphShader, which this material uses.",
+    "No ImageMaterial.mat created: the grep found no Component.Image / ImageMaterial.mat use. The only requireAsset calls in the UI modules point at existing textures.",
+    "TypeScript recompile after the attach: succeeded. Project saved with model.project.save()."
+  ],
+  "retries": 0,
+  "applies_used": 1,
+  "created_roots": ["ThemeManager"],
+  "apply_errors": [],
+  "ui_components_attached": [
+    {"root": "WindowControls", "script": "Assets/Scripts/LoFiOfficeWindowControlsUI.ts", "component_id": "bf255aff-2649-4bc6-98b1-8d25dbe59f02"},
+    {"root": "AlbumSleeves", "script": "Assets/Scripts/LoFiOfficeAlbumSleevesUI.ts", "component_id": "e9222f2c-2d4e-4a04-811c-823caaf10731"},
+    {"root": "TodoUnit", "script": "Assets/Scripts/LoFiOfficeTodoPanelUI.ts", "component_id": "8e62d6e6-d919-4816-a946-cbb9c50e40c3"},
+    {"root": "ThemeManager", "script": "Packages/UIKit.lspkg/Scripts/Themes/ThemeManager.ts", "component_id": "38e7ae81-9095-4cbd-a42f-aecfbec69070"}
+  ],
+  "created_assets": [
+    {"path": "Assets/Materials/LoFiOfficeImage.mat", "id": "897f8fbd-7efc-4142-8e48-c4c5004efc97", "use": "imageMaterial for Window/Robin/RecordPlayer/Cat controllers"},
+    {"path": "Assets/Materials/unlit.graphShader", "use": "shader for LoFiOfficeImage.mat (preset side-effect)"},
+    {"path": "Packages/SimpleVertexBaseColor.lspkg", "material": "vertexBaseColorMaterial", "id": "70d03593-c7b4-410a-ae5c-75cb82ee32dc", "use": "LoFiOfficeWindowFrame.material on WindowUnit"}
+  ],
+  "screenshot_paths": []
+}

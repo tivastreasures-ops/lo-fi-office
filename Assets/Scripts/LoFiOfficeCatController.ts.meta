@@ -1,0 +1,59 @@
+- !<AssetImportMetadata/d0af1459-d9fb-4a58-b856-a073ca284807>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> 871e5819-aae4-4761-8f15-e9ab6b089095
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> 871e5819-aae4-4761-8f15-e9ab6b089095
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> 8d2f1e93-48cc-4989-9938-011be3796bd1
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/8d2f1e93-48cc-4989-9938-011be3796bd1>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  RunInEditor: false
+  ComponentUid: ebcc5d25-8225-4135-a018-f537145ad8ea
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    flipbookFps: false
+    idleSleepSec: false
+    imageMaterial: false
+    swatRadiusCm: false
+    wandRoot: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - imageMaterial: !<reference.Material> 00000000-0000-0000-0000-000000000000
+      wandRoot: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      swatRadiusCm: !<float> 40.000000
+      idleSleepSec: !<float> 10.000000
+      flipbookFps: !<float> 8.000000
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - '// @input Asset.Material imageMaterial {"hint":"Unlit alpha-blended base material for the cat + wand quads"}'
+    - '// @input SceneObject wandRoot {"hint":"CatWand scene root (draggable); wand visual + WandTip are built under it"}'
+    - "// @input float swatRadiusCm = 40 {\"hint\":\"Wand tip distance (cm) to the cat's chest that triggers a swat\"}"
+    - '// @input float idleSleepSec = 10 {"hint":"Seconds awake without the wand before the cat falls asleep"}'
+    - '// @input float flipbookFps = 8 {"hint":"Base flipbook frame rate"}'

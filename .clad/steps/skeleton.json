@@ -1,0 +1,41 @@
+{
+  "step": "skeleton",
+  "status": "partial",
+  "errors": [
+    "RecordArmMesh not instantiated: _prefab '@asset:record_arm.glb' does not resolve (VirtualScene needs '@id:<ObjectPrefab uuid>'); apply budget (2) exhausted. Wrapper 'RecordArm' exists empty at its pose.",
+    "visible_confirmed=false: CaptureRuntimeViewTool refused - project has TypeScript errors from the concurrent scripts/ui steps (missing modules LoFiOfficeWindowControlsUI/AlbumSleevesUI/TodoPanelUI; LoFiOfficeAmbienceController.ts(17) declares a private 'enabled' that conflicts with BaseScriptComponent.enabled - TS2415). Preview refresh log: no runtime errors, 'TypeScript is not compiled'."
+  ],
+  "deviations": [
+    "Scene ObjectPrefab GLBs resolve only by @id in VirtualScene _prefab: record_player.glb=@id:38a251c6-4747-4462-a214-549f16764a31, record_arm.glb=ObjectPrefab under path 'record_arm.glb' (look up id in .virtual-scene.json), GeneratedMeshes/CatBed.glb=@id:d03c69d9-4394-4597-ae63-f37180e18c82.",
+    "record_player.glb native bounds 95.4 x 17.2 x 21.6 cm (centered origin) - not the planned 35x12x30 proportions. Scaled uniformly to x=35 -> child scale 36.703 => ~35 x 6.3 x 7.9 cm; wrapper raised local y=+3.18 so its min-Y sits on the RecordPlayerUnit floor (y=-18). Planned top_face_y=-6 is NOT met (actual top ~ -11.7); platter/collider sizing in scripts should use 35x6.3x7.9, or the user asset may be mis-oriented.",
+    "record_arm.glb native bounds 95.1 x 42.9 x 91.5 cm; for ~18 cm length the RecordArmMesh child needs uniform scale 18.934 (=> 18 x 8.1 x 17.3 cm). Not yet applied.",
+    "Leftover diagnostic root '__orient_probe_holder' (from the proxy step, holds __orient_probe_CatBed) sits at scene root and will render as debris - not created by this step; delete it in bootstrap.",
+    "No ScriptComponents, no UI, no ThemeManager created (skeleton mode). Project not saved by this step."
+  ],
+  "retries": 1,
+  "applies_used": 2,
+  "apply_errors": [
+    "apply1: Prefab not found: @asset:record_player.glb / @asset:record_arm.glb / @asset:GeneratedMeshes/CatBed.glb",
+    "apply2: Prefab not found: @asset:record_arm.glb"
+  ],
+  "created_roots": ["LoFiOfficeRoot", "WindowUnit", "WindowControls", "RobinPerch", "RecordPlayerUnit", "AlbumSleeves", "TodoUnit", "CatBedUnit", "CatSprite", "CatWand"],
+  "root_poses": {
+    "LoFiOfficeRoot": {"parent": null, "local_position_cm": [0, 0, 0], "rotation_deg": [0, 0, 0]},
+    "WindowUnit": {"parent": null, "local_position_cm": [-34, 0, -100], "rotation_deg": [0, 18, 0]},
+    "WindowControls": {"parent": "WindowUnit", "local_position_cm": [0, -31, 1], "rotation_deg": [0, 0, 0]},
+    "RobinPerch": {"parent": "WindowUnit", "local_position_cm": [8, -22.5, 1.5], "rotation_deg": [0, 0, 0]},
+    "RecordPlayerUnit": {"parent": null, "local_position_cm": [30, -18, -100], "rotation_deg": [0, -18, 0]},
+    "AlbumSleeves": {"parent": "RecordPlayerUnit", "local_position_cm": [0, 22, -4], "rotation_deg": [0, 0, 0]},
+    "TodoUnit": {"parent": null, "local_position_cm": [-28, -45, -80], "rotation_deg": [0, 20, 0]},
+    "CatBedUnit": {"parent": null, "local_position_cm": [24, -55, -78], "rotation_deg": [0, -20, 0]},
+    "CatSprite": {"parent": "CatBedUnit", "local_position_cm": [0, 7, 2], "rotation_deg": [0, 0, 0]},
+    "CatWand": {"parent": null, "local_position_cm": [58, -38, -76], "rotation_deg": [0, 0, 70]}
+  },
+  "instantiated": [
+    {"mesh": "Assets/GeneratedMeshes/CatBed.glb", "object_name": "CatBed", "mesh_child": "CatBedMesh", "parent": "CatBedUnit", "local_position_cm": [0, 0, 0], "local_rotation_deg": [0, 0, 0], "mesh_child_scale": [100, 100, 100], "position_cm": [24, -55, -78], "count": 1, "proxy": true, "uuid_wrapper": "c294cc86-4612-48e5-a0b8-f604e5a4d412", "uuid_mesh": "42522b8c-ef5d-4efc-b2fb-9add73751659"},
+    {"mesh": "Assets/record_player.glb", "object_name": "RecordPlayer", "mesh_child": "RecordPlayerMesh", "parent": "RecordPlayerUnit", "local_position_cm": [0, 3.18, 0], "local_rotation_deg": [0, 0, 0], "mesh_child_scale": [36.703, 36.703, 36.703], "position_cm": [30, -14.82, -100], "count": 1, "proxy": false, "uuid_wrapper": "f88a857f-336d-4644-8ccd-727ad793fc3b", "uuid_mesh": "a270a09e-5d5b-43a7-939f-ffa3131de221"},
+    {"mesh": "Assets/record_arm.glb", "object_name": "RecordArm", "mesh_child": null, "parent": "RecordPlayerUnit", "local_position_cm": [13, 6, -10], "local_rotation_deg": [0, 0, 0], "mesh_child_scale_needed": [18.934, 18.934, 18.934], "position_cm": [45.45, -12, -105.49], "count": 0, "proxy": false, "uuid_wrapper": "531c95df-f83d-4fd4-ac95-90b89b4af9a3", "note": "wrapper only - RecordArmMesh child still to instantiate"}
+  ],
+  "visible_confirmed": false,
+  "runtime_log_status": "clean"
+}

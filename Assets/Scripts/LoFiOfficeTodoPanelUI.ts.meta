@@ -1,0 +1,62 @@
+- !<AssetImportMetadata/90bff09e-2ad3-4385-9a04-c7b4fc767c0a>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> dee00116-73ce-4520-a327-09dcd486d91f
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> dee00116-73ce-4520-a327-09dcd486d91f
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> c1f715ba-6de9-4d73-bc68-47a5b1f15e32
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/c1f715ba-6de9-4d73-bc68-47a5b1f15e32>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  RunInEditor: false
+  ComponentUid: dfeb1328-f190-40c6-8f87-bee9a19d27b0
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    addIcon: false
+    checkIcon: false
+    pulseColor: false
+    pulseIcon: false
+    pulsePeriodSec: false
+    strikeColor: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - pulseColor: !<Vec4> {x: 1.000000, y: 0.920000, z: 0.600000, w: 1.000000}
+      pulsePeriodSec: 2.500000
+      strikeColor: !<Vec4> {x: 0.850000, y: 0.820000, z: 0.950000, w: 1.000000}
+      checkIcon: !<reference.Texture> 00000000-0000-0000-0000-000000000000
+      addIcon: !<reference.Texture> 00000000-0000-0000-0000-000000000000
+      pulseIcon: !<reference.Texture> 00000000-0000-0000-0000-000000000000
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - '// @input vec4 pulseColor = {1,0.92,0.6,1} {"hint":"Glow color the panel border pulses toward while Pulse is on", "widget":"color"}'
+    - '// @input float pulsePeriodSec = 2.5 {"hint":"Seconds per full pulse-glow cycle (<= 0 falls back to 2.5)"}'
+    - '// @input vec4 strikeColor = {0.85,0.82,0.95,1} {"hint":"Color of the strike line and the text of completed tasks", "widget":"color"}'
+    - '// @input Asset.Texture checkIcon {"hint":"Icon shown on completed tasks (defaults to check_circle)"}'
+    - '// @input Asset.Texture addIcon {"hint":"Optional leading icon for the Add task button (text-only when empty)"}'
+    - '// @input Asset.Texture pulseIcon {"hint":"Optional leading icon for the Pulse button (text-only when empty)"}'

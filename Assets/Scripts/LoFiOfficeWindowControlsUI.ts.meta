@@ -1,0 +1,59 @@
+- !<AssetImportMetadata/98371510-f5be-46a8-8aeb-949309c75bcd>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> 82320246-333e-48ea-8656-0345781c8dd2
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> 82320246-333e-48ea-8656-0345781c8dd2
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> 9fcae6dd-f8f2-4798-9a39-4da858b10668
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/9fcae6dd-f8f2-4798-9a39-4da858b10668>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  RunInEditor: false
+  ComponentUid: 628c21c3-9373-4d11-8d46-545242c43f7a
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    ambienceIcon: false
+    beachIcon: false
+    curtainsIcon: false
+    forestIcon: false
+    rainIcon: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - forestIcon: !<reference.Texture> 00000000-0000-0000-0000-000000000000
+      beachIcon: !<reference.Texture> 00000000-0000-0000-0000-000000000000
+      rainIcon: !<reference.Texture> 00000000-0000-0000-0000-000000000000
+      curtainsIcon: !<reference.Texture> 00000000-0000-0000-0000-000000000000
+      ambienceIcon: !<reference.Texture> 00000000-0000-0000-0000-000000000000
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - '// @input Asset.Texture forestIcon {"hint":"Icon for the Forest button (falls back to Icons/forest.png)"}'
+    - '// @input Asset.Texture beachIcon {"hint":"Icon for the Beach button (falls back to Icons/beach_access.png)"}'
+    - '// @input Asset.Texture rainIcon {"hint":"Icon for the Rain button (falls back to Icons/rainy.png)"}'
+    - '// @input Asset.Texture curtainsIcon {"hint":"Icon for the Close (curtains) button (falls back to Icons/curtains_closed.png)"}'
+    - '// @input Asset.Texture ambienceIcon {"hint":"Icon for the Ambience toggle (falls back to Icons/volume_up.png)"}'
