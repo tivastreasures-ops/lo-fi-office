@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Lo-Fi Room</title>
+<style>
+  :root { --cream:#FFF0D5; --cocoa:#5a3d31; --mauve:#6e4a63; --gold:#DFC18A; --rose:#DB91B4; }
+  html, body { margin:0; height:100%; background:#2b2027; color:var(--cream);
+    font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif; overflow:hidden; }
+  canvas { display:block; touch-action:none; }
+  #panel { position:fixed; top:12px; left:12px; width:min(330px, calc(100vw - 24px));
+    background:rgba(60,40,48,.88); border:1px solid rgba(223,193,138,.5); border-radius:14px;
+    padding:14px 16px; box-sizing:border-box; z-index:5; }
+  #panel h1 { margin:0 0 4px; font-size:22px; color:var(--gold); letter-spacing:.5px; }
+  #panel p { margin:4px 0 10px; font-size:13px; line-height:1.35; opacity:.9; }
+  .btn { display:block; width:100%; padding:12px; margin:6px 0; border:0; border-radius:10px;
+    font-size:17px; font-weight:bold; cursor:pointer; background:var(--gold); color:#3b2a22; }
+  .btn.alt { background:var(--mauve); color:var(--cream); }
+  .btn[disabled] { opacity:.45; cursor:default; }
+  #status { font-size:12px; opacity:.8; min-height:16px; }
+  #tasks { margin:8px 0 0; padding:0; list-style:none; font-size:14px; }
+  #tasks li { display:flex; align-items:center; gap:6px; padding:3px 0; }
+  #tasks li span { flex:1; }
+  #tasks li button { background:none; border:0; color:var(--rose); font-size:16px; cursor:pointer; }
+  #addRow { display:flex; gap:6px; margin-top:6px; }
+  #addRow input { flex:1; padding:8px; border-radius:8px; border:0; font-size:14px; }
+  #addRow button { padding:8px 12px; border-radius:8px; border:0; background:var(--rose); color:#3b2a22; font-weight:bold; }
+  details summary { cursor:pointer; font-size:14px; color:var(--gold); margin-top:6px; }
+  #hide { position:absolute; top:8px; right:10px; background:none; border:0; color:var(--cream); font-size:18px; cursor:pointer; }
+  #show { position:fixed; top:12px; left:12px; z-index:4; display:none; }
+  #loading { position:fixed; inset:0; display:flex; align-items:center; justify-content:center;
+    font-size:18px; color:var(--gold); pointer-events:none; z-index:3; }
+</style>
+<script type="importmap">
+{ "imports": { "three": "./lib/three.module.min.js" } }
+</script>
+</head>
+<body>
+<div id="loading">Setting up the room…</div>
+<div id="panel">
+  <button id="hide" title="Hide">×</button>
+  <h1>Lo-Fi Room</h1>
+  <p>A cozy room around your desk: window scenes with sound, a record player, a sleepy cat and your to-do list.</p>
+  <button id="enterAR" class="btn" disabled>Enter AR</button>
+  <button id="enterVR" class="btn alt" style="display:none">Enter VR</button>
+  <div id="status">Checking your browser…</div>
+  <details>
+    <summary>How to use it</summary>
+    <p><b>Glasses / headset:</b> pinch a button to press it. Pinch and hold a piece to pick it up, move your hand, let go to drop it.<br>
+    <b>Window:</b> Forest, Beach, Rain or Curtains, and Sound on or off.<br>
+    <b>Records:</b> pinch a sleeve to play it, pinch it again to stop.<br>
+    <b>Cat:</b> bring the feather wand close to wake it up and make it swat.<br>
+    <b>To-do:</b> pinch a task to cross it off, X deletes it.<br>
+    <b>Computer:</b> click to press, drag a piece to move it, drag empty space to look around.</p>
+  </details>
+  <details>
+    <summary>Edit your to-do list</summary>
+    <ul id="tasks"></ul>
+    <div id="addRow"><input id="newTask" maxlength="40" placeholder="New task"><button id="addTask">Add</button></div>
+  </details>
+</div>
+<button id="show" class="btn alt" style="width:auto;padding:8px 14px">Menu</button>
+<script type="module" src="./app.js"></script>
+</body>
+</html>
