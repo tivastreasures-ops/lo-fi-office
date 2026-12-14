@@ -195,7 +195,7 @@ const THUNDER = ['thunder_1_sfx.mp3', 'thunder_2_sfx.mp3', 'thunder_3_sfx.mp3'];
 
 async function buildWindow() {
   const unit = new THREE.Group(); unit.name = 'WindowUnit';
-  unit.position.set(-0.33, 0.08, -1.0); faceUser(unit);
+  unit.position.set(-0.33, 0.18, -1.0); faceUser(unit);
   room.add(unit);
 
   const texes = {};
@@ -312,7 +312,7 @@ const ALBUMS = [
 
 async function buildRecordPlayer() {
   const unit = new THREE.Group(); unit.name = 'RecordPlayerUnit';
-  unit.position.set(0.30, -0.42, -0.78); faceUser(unit); unit.rotation.y += THREE.MathUtils.degToRad(-8);
+  unit.position.set(0.30, -0.50, -0.78); faceUser(unit); unit.rotation.y += THREE.MathUtils.degToRad(-8);
   room.add(unit);
 
   // record_arm.glb is the whole turntable deck; record_player.glb is the tonearm (the file names are swapped).
@@ -393,7 +393,7 @@ async function buildRecordPlayer() {
 // ================================================================= CAT + WAND
 async function buildCat() {
   const unit = new THREE.Group(); unit.name = 'CatBedUnit';
-  unit.position.set(-0.30, -0.46, -0.80); faceUser(unit);
+  unit.position.set(-0.30, -0.52, -0.80); faceUser(unit);
   room.add(unit);
   const [wakeTex, swatTex, wandTex] = await Promise.all([loadTex('cat-wake-sleep-4x2.png'), loadTex('cat-swat-5x2.png'), loadTex('cat_toy_wand.png')]);
   const CW = 0.40, CH = 0.27;
@@ -404,7 +404,7 @@ async function buildCat() {
 
   // wand: its own draggable piece; the feathers are the "tip"
   const wand = new THREE.Group(); wand.name = 'CatWand';
-  wand.position.set(0.02, -0.36, -0.66); faceUser(wand); room.add(wand);
+  wand.position.set(0.02, -0.42, -0.66); faceUser(wand); room.add(wand);
   const WW = 0.30, WH = WW * 894 / 1400;
   const wq = spriteQuad(WW, WH, { map: wandTex }); wand.add(wq);
   makeDraggable(wand, wq);
@@ -442,7 +442,7 @@ async function buildCat() {
 // ================================================================= TO-DO LIST
 function buildTodo() {
   const unit = new THREE.Group(); unit.name = 'TodoUnit';
-  unit.position.set(0.30, 0.06, -0.98); faceUser(unit);
+  unit.position.set(0.30, 0.15, -0.98); faceUser(unit);
   room.add(unit);
   const PW = 0.30, PH = 0.40;
   // backing panel: the grab area (header + margins)
@@ -479,6 +479,7 @@ function buildTodo() {
       x.position.set(PW / 2 - 0.035, top - i * (rowH + 0.008), 0);
       rowsGroup.add(m, x); rows.push({ m, x });
     });
+    unit.updateMatrixWorld(true);
   }
   // footer: pulse toggle + add (add uses the browser prompt outside immersive mode)
   const pulseBtn = makeButton(state.pulse ? 'Pulse on' : 'Pulse off', 0.11, 0.036, () => {
@@ -516,7 +517,7 @@ raycaster.layers.enableAll();
 let hovered = new Set();
 function hitTest(origin, dir) {
   raycaster.set(origin, dir); raycaster.far = 8;
-  const hits = raycaster.intersectObjects(interactive, false).filter((h) => h.object.visible && isShown(h.object));
+  const hits = raycaster.intersectObjects(interactive, false).filter((h) => h.distance > 0.02 && h.object.visible && isShown(h.object));
   return hits[0] || null;
 }
 function isShown(o) { while (o) { if (!o.visible) return false; o = o.parent; } return true; }
@@ -580,7 +581,7 @@ function release(c) {
 
 // --- mouse / touch preview
 const pointer = { down: false, x: 0, y: 0, mode: null, target: null, plane: new THREE.Plane(), offset: new THREE.Vector3(), moved: 0 };
-let yaw = 0, pitch = -0.12;
+let yaw = 0, pitch = -0.05;
 const ndc = new THREE.Vector2();
 function screenRay(ev) {
   ndc.set((ev.clientX / window.innerWidth) * 2 - 1, -(ev.clientY / window.innerHeight) * 2 + 1);
