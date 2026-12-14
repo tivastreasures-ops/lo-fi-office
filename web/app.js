@@ -173,7 +173,7 @@ function removeInteractive(mesh) {
 
 const rand = (a, b) => a + Math.random() * (b - a);
 function faceUser(obj) { // yaw a piece so it faces the room origin (the user's head at start)
-  obj.rotation.y = Math.atan2(-obj.position.x, -obj.position.z) + Math.PI;
+  obj.rotation.y = Math.atan2(-obj.position.x, -obj.position.z);
 }
 
 // ---------------------------------------------------------------- state
@@ -211,15 +211,16 @@ async function buildWindow() {
   let ambienceScene = state.scene === 'curtains' ? 'forest' : state.scene;
   let layers = [];
   let thunderTimer = rand(20, 60);
+  let ambienceGen = 0;
   async function startAmbience() {
+    const gen = ++ambienceGen;
     layers.forEach((l) => { if (l.isPlaying) l.stop(); unit.remove(l); });
     layers = [];
     if (!state.ambienceOn || listener.context.state !== 'running') return;
     const names = AMBIENCE[ambienceScene];
-    const want = ambienceScene;
     for (const n of names) {
       const buf = await loadBuffer(n);
-      if (want !== ambienceScene || !state.ambienceOn) return;
+      if (gen !== ambienceGen || !state.ambienceOn) return;
       const s = new THREE.PositionalAudio(listener);
       s.setBuffer(buf); s.setLoop(true); s.setRefDistance(0.5); s.setMaxDistance(6); s.setVolume(names.length > 1 ? 0.45 : 0.6);
       unit.add(s); s.play(); layers.push(s);
@@ -579,7 +580,7 @@ function release(c) {
 
 // --- mouse / touch preview
 const pointer = { down: false, x: 0, y: 0, mode: null, target: null, plane: new THREE.Plane(), offset: new THREE.Vector3(), moved: 0 };
-let yaw = 0, pitch = -0.18;
+let yaw = 0, pitch = -0.12;
 const ndc = new THREE.Vector2();
 function screenRay(ev) {
   ndc.set((ev.clientX / window.innerWidth) * 2 - 1, -(ev.clientY / window.innerHeight) * 2 + 1);
