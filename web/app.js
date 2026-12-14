@@ -8,7 +8,14 @@ const A = './assets/';
 const COLORS = { cream: '#FFF0D5', cocoa: '#5a3d31', mauve: '#6e4a63', gold: '#DFC18A', rose: '#DB91B4', lav: '#B9A0DF', plum: '#513052' };
 
 // ---------------------------------------------------------------- renderer / scene
-const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+let renderer;
+try {
+  renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+} catch (e) {
+  document.getElementById('status').textContent = 'This browser could not start 3D graphics (WebGL): ' + (e && e.message);
+  document.getElementById('loading').textContent = 'No 3D graphics available here.';
+  throw e;
+}
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 renderer.setSize(window.innerWidth, window.innerHeight);
 renderer.outputColorSpace = THREE.SRGBColorSpace;
